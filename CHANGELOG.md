@@ -2,6 +2,18 @@
 
 A release is identified by the first 16 hexadecimal digits of the SHA-256 of `gpu_sieve5.py`.
 
+## Unreleased
+
+Test tooling only; `gpu_sieve5.py` is unchanged (revision f9a26ec131d33507).
+
+- `tools/run_release_suite.sh` and `tools/run_long_tests.sh` now exit with status 1 if any test
+  failed. Before, they printed each test's exit code but always ended with status 0. The results
+  published for 1.0.0 were not affected, because the test summary is built from each test's own
+  result line.
+- `tools/run_long_tests.sh` also checks that the plain run at 10^15 prints the published count.
+- Added `tools/test_runner_scripts.sh`, which checks the exit status of both runners with
+  stand-in tests.
+
 ## 1.0.0 (revision f9a26ec131d33507)
 
 First public release.

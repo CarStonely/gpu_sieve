@@ -66,6 +66,12 @@ sh tools/run_long_tests.sh                 T07 (needs compute-sanitizer; see sec
 python tools/make_summary.py               collects everything into results/test_summary.json and TEST_SUMMARY.md
 ```
 
+Both runner scripts run every test even if an earlier one failed, print the exit code of each, and
+end with a count of the failures. Their own exit status is 0 only if every test passed (for the long
+tests, also only if the plain run printed the published count for 10^15), so they can be used in
+automation. `sh tools/test_runner_scripts.sh tools` checks this behaviour with stand-in tests in a
+few seconds.
+
 Single tests: `python tools/test_known_counts.py` (T01), `test_small_prefixes.py` (T02),
 `test_randomized_counts.py [seed]` (T03, default seed 20261207), `test_boundaries.py` (T04),
 `test_bitmap_oracle.py [exhaustive] [paths] [large]` (T05), `test_window.py [validate] [high]`
