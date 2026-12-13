@@ -1,0 +1,3 @@
+# No line-ending conversion: gpu_sieve5.py is identified by its SHA-256 and MANIFEST.txt lists the
+# hash of every packaged file, so every file must come out of git byte for byte as it went in.
+* -text

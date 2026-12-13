@@ -1,0 +1,17 @@
+validate N=100000000000 default: window from 87349002240, bitmaps identical
+validate N=1000000000039 default: window from 996983439360, bitmaps identical
+validate N=3000000001 seg_words=3072,threads=256,large=700,walk=0,batch=64: window from 2949120000, bitmaps identical
+validate N=5000000000 seg_words=6128,threads=512,groups=3,large=5000,batch=128: window from 4706304000, bitmaps identical
+high N=1000000000000000: 23 s, totals {'chunks': 16, 'bits': 12337834, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=999999999999999: 3 s, totals {'chunks': 16, 'bits': 12337834, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=999999999999989: 24 s, totals {'chunks': 33, 'bits': 25460049, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=999999999999990: 3 s, totals {'chunks': 33, 'bits': 25460049, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=100000000000001: 0 s, totals {'chunks': 33, 'bits': 25460049, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=999999999999999: 2 s, totals {'chunks': 33, 'bits': 25460049, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=274521512211754: 1 s, totals {'chunks': 33, 'bits': 25460049, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=214962480440309: 12 s, totals {'chunks': 50, 'bits': 38260728, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=889380334514316: 2 s, totals {'chunks': 50, 'bits': 38260728, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=260829966318026: 13 s, totals {'chunks': 67, 'bits': 51074367, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=470147352979109: 1 s, totals {'chunks': 67, 'bits': 51074367, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=437091842087980: 1 s, totals {'chunks': 67, 'bits': 51074367, 'fp': 0, 'fn': 0}, mismatches so far 0
+T05b_window: revision f9a26ec131d33507, 91 comparisons, 0 mismatches, 90 s. Bitmap chunks 67, bits 51074367, false positives 0, false negatives 0.

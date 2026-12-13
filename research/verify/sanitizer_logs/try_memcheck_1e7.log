@@ -1,0 +1,3 @@
+========= COMPUTE-SANITIZER
+GPUv5   N=10000000 primes=664579 time=0.021s  (chunk=95KB threads=1024 max batch=1024 groups=4 t1=0 t2=600 walk=20000, compile 2.34s)
+========= ERROR SUMMARY: 0 errors

@@ -1,0 +1,2 @@
+2026-12-07 14:48:54 T01_known_counts: revision 76067142da67bc0b, 60 comparisons, 0 mismatches, 646 s. Up to 10^14.
+2026-12-08 01:34:42 T01_known_counts: revision f9a26ec131d33507, 60 comparisons, 0 mismatches, 724 s. Up to 10^14.

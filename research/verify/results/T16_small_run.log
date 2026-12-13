@@ -1,0 +1,6 @@
+small seg_words=24512 threads=1024: 22100 comparisons so far, 0 mismatches
+small seg_words=1001 threads=96: 44200 comparisons so far, 0 mismatches
+small seg_words=8 threads=32: 66300 comparisons so far, 0 mismatches
+small seg_words=1 threads=32: 87448 comparisons so far, 0 mismatches
+control: prime 1000003 (class 43) hidden, composite 1000007 (class 47) counted: total unchanged, class differences {43: -1, 47: 1}
+T16_residue_classes: revision 76067142da67bc0b, 87450 comparisons, 0 mismatches, 871 s. Stages: small control.

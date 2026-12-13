@@ -1,0 +1,63 @@
+=== 2026-12-07 17:10:37 start
+
+Percent Engine      Pid   Name    Title
+------- ------      ---   ----    -----
+    5.4 3d          25480 Discord      
+    3.7 videodecode 25480 Discord      
+    3.3 3d          24908 dwm          
+    2.8 3d          33744 <desktop app>       
+    0.3 copy        4     System       
+
+
+
+8 %, 1622 MiB, 210 MHz, 37.62 W, 42
+GPU before: NVIDIA GeForce RTX 3070 Ti, 577.00, 42, 37.59 W, 210 MHz, 9 %, 1619 MiB
+gpu_sieve5.py end_to_end N=1000000000000 run 0: 6.1282 s  count ok
+gpu_sieve5.py printed N=1000000000000 run 0: 0.9280 s  count ok
+gpu_sieve5.py end_to_end N=1000000000000 run 1: 4.5343 s  count ok
+gpu_sieve5.py printed N=1000000000000 run 1: 1.0620 s  count ok
+gpu_sieve5.py end_to_end N=1000000000000 run 2: 4.4681 s  count ok
+gpu_sieve5.py printed N=1000000000000 run 2: 1.0090 s  count ok
+gpu_sieve5.py end_to_end N=1000000000000 run 3: 4.2349 s  count ok
+gpu_sieve5.py printed N=1000000000000 run 3: 0.9730 s  count ok
+gpu_sieve5.py end_to_end N=1000000000000 run 4: 4.1244 s  count ok
+gpu_sieve5.py printed N=1000000000000 run 4: 0.8890 s  count ok
+GPU before: NVIDIA GeForce RTX 3070 Ti, 577.00, 47, 206.55 W, 2025 MHz, 100 %, 1694 MiB
+CUDASieve cli N=1000000000000 run 0: 28.6363 s  count ok
+CUDASieve cli N=1000000000000 run 1: 29.8471 s  count ok
+CUDASieve cli N=1000000000000 run 2: 29.5070 s  count ok
+CUDASieve cli N=1000000000000 run 3: 29.3848 s  count ok
+CUDASieve cli N=1000000000000 run 4: 29.5991 s  count ok
+CUDASieve api N=1000000000000 run 0: 29.3001 s  count ok
+CUDASieve api N=1000000000000 run 1: 29.2866 s  count ok
+CUDASieve api N=1000000000000 run 2: 29.0591 s  count ok
+CUDASieve api N=1000000000000 run 3: 29.2462 s  count ok
+CUDASieve api N=1000000000000 run 4: 29.2535 s  count ok
+GPU before: NVIDIA GeForce RTX 3070 Ti, 577.00, 52, 141.35 W, 2040 MHz, 100 %, 1613 MiB
+gpu_sieve5.py end_to_end N=1000000000000 run 0: 4.2136 s  count ok
+gpu_sieve5.py printed N=1000000000000 run 0: 1.0040 s  count ok
+gpu_sieve5.py end_to_end N=1000000000000 run 1: 4.1344 s  count ok
+gpu_sieve5.py printed N=1000000000000 run 1: 0.9810 s  count ok
+gpu_sieve5.py end_to_end N=1000000000000 run 2: 4.1027 s  count ok
+gpu_sieve5.py printed N=1000000000000 run 2: 0.9300 s  count ok
+gpu_sieve5.py end_to_end N=1000000000000 run 3: 4.1131 s  count ok
+gpu_sieve5.py printed N=1000000000000 run 3: 0.9020 s  count ok
+gpu_sieve5.py end_to_end N=1000000000000 run 4: 4.0981 s  count ok
+gpu_sieve5.py printed N=1000000000000 run 4: 0.8990 s  count ok
+GPU before: NVIDIA GeForce RTX 3070 Ti, 577.00, 51, 192.76 W, 2040 MHz, 4 %, 1613 MiB
+gpu_sieve5.py end_to_end N=10000000000000 run 0: 16.4485 s  count ok
+gpu_sieve5.py printed N=10000000000000 run 0: 13.2680 s  count ok
+gpu_sieve5.py end_to_end N=10000000000000 run 1: 16.5640 s  count ok
+gpu_sieve5.py printed N=10000000000000 run 1: 13.3790 s  count ok
+GPU before: NVIDIA GeForce RTX 3070 Ti, 577.00, 53, 173.12 W, 2040 MHz, 100 %, 1613 MiB
+CUDASieve cli N=10000000000000 run 0: 1233.3119 s  count ok
+CUDASieve cli N=10000000000000 run 1: 436.4726 s  count WRONG 150187242774
+CUDASieve api N=10000000000000 run 0: 1192.0885 s  count ok
+GPU before: NVIDIA GeForce RTX 3070 Ti, 577.00, 48, 109.86 W, 2055 MHz, 0 %, 1602 MiB
+gpu_sieve5.py end_to_end N=10000000000000 run 0: 14.2203 s  count ok
+gpu_sieve5.py printed N=10000000000000 run 0: 11.1790 s  count ok
+gpu_sieve5.py end_to_end N=10000000000000 run 1: 14.0959 s  count ok
+gpu_sieve5.py printed N=10000000000000 run 1: 11.1880 s  count ok
+
+0 %, 1602 MiB, 300 MHz, 53.99 W, 49
+=== 2026-12-07 18:05:16 end

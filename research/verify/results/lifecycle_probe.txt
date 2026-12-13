@@ -1,0 +1,12 @@
+Memory growth from creating a Gpu object 150 times in one process (each counts the primes below 10^6
+and is then dropped), measured from the 20th to the 150th creation. 8 December 2026.
+Script: benchmarks/leak_probe.py <program.py> 150
+
+gpu_sieve5_release_76067142.py (previous release, no explicit release of compiler programs or modules):
+    GPU memory +8.0 MB, process memory +62.4 MB
+gpu_sieve5.py (revision under test, releases both):
+    GPU memory +0.0 MB, process memory -5.1 MB
+
+This is the negative control for test T17: its limit of 16 MB on process memory would have failed the
+previous release. Nobody ran into this in practice (one Gpu serves any number of counts), and the
+45-minute soak test T11 reuses one Gpu, so it could not see it.

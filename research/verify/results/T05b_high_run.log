@@ -1,0 +1,13 @@
+high N=1000000000000000: 26 s, totals {'chunks': 16, 'bits': 12337834, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=999999999999999: 3 s, totals {'chunks': 16, 'bits': 12337834, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=999999999999989: 28 s, totals {'chunks': 33, 'bits': 25460049, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=999999999999990: 3 s, totals {'chunks': 33, 'bits': 25460049, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=100000000000001: 1 s, totals {'chunks': 33, 'bits': 25460049, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=999999999999999: 3 s, totals {'chunks': 33, 'bits': 25460049, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=274521512211754: 1 s, totals {'chunks': 33, 'bits': 25460049, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=214962480440309: 14 s, totals {'chunks': 50, 'bits': 38260728, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=889380334514316: 2 s, totals {'chunks': 50, 'bits': 38260728, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=260829966318026: 14 s, totals {'chunks': 67, 'bits': 51074367, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=470147352979109: 1 s, totals {'chunks': 67, 'bits': 51074367, 'fp': 0, 'fn': 0}, mismatches so far 0
+high N=437091842087980: 1 s, totals {'chunks': 67, 'bits': 51074367, 'fp': 0, 'fn': 0}, mismatches so far 0
+T05b_window: revision 9668b7acd637c69a, 79 comparisons, 0 mismatches, 98 s. Bitmap chunks 67, bits 51074367, false positives 0, false negatives 0.

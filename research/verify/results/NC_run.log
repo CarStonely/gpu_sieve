@@ -1,0 +1,9 @@
+walk path: wrong wheel gaps: 2872512 false positives, 1482147 false negatives, count wrong -> detected
+four-per-warp and runs paths: too few loop rounds: 561318 false positives, 0 false negatives, count wrong -> detected
+set-up: first multiple off by one: 11917397 false positives, 8444238 false negatives, count wrong -> detected
+bucket path: last entry of every bucket not applied: 54 false positives, 0 false negatives, count wrong -> detected
+pre-sieve: pattern phase off by one bit: 10254706 false positives, 8284632 false negatives, count wrong -> detected
+counting: the number 1 counted as prime: 0 false positives, 0 false negatives, count wrong -> detected
+counting: bits at or above N not masked: 0 false positives, 0 false negatives, count wrong -> detected
+division with a wrong reciprocal: 2770738300 mismatches reported
+NC_negative_controls: revision f9a26ec131d33507, 8 comparisons, 0 mismatches, 59 s.

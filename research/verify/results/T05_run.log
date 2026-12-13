@@ -1,0 +1,29 @@
+stage exhaustive: 183 s, totals {'chunks': 4421, 'bits': 3467379307, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 groups=1: {'chunks': 5781, 'bits': 3734045971, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 groups=8: {'chunks': 7141, 'bits': 4000712614, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 groups=3,large=5000,batch=7: {'chunks': 8501, 'bits': 4267379272, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 t1=all (one prime per warp): {'chunks': 9861, 'bits': 4534045927, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 t2=all (four per warp): {'chunks': 11221, 'bits': 4800712582, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 runs only: {'chunks': 12581, 'bits': 5067379237, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 walk only: {'chunks': 13941, 'bits': 5334045892, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 large=120,walk=0,groups=6: {'chunks': 15301, 'bits': 5600712541, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 large=700,walk=0: {'chunks': 16661, 'bits': 5867379196, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 batch=1: {'chunks': 18021, 'bits': 6134045851, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  6128/512 groups=1,large=40000,batch=33: {'chunks': 19381, 'bits': 6400712515, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 groups=1: {'chunks': 22094, 'bits': 6667379179, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 groups=8: {'chunks': 24807, 'bits': 6934045822, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 groups=3,large=5000,batch=7: {'chunks': 27520, 'bits': 7200712480, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 t1=all (one prime per warp): {'chunks': 30233, 'bits': 7467379135, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 t2=all (four per warp): {'chunks': 32946, 'bits': 7734045790, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 runs only: {'chunks': 35659, 'bits': 8000712445, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 walk only: {'chunks': 38372, 'bits': 8267379100, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 large=120,walk=0,groups=6: {'chunks': 41085, 'bits': 8534045749, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 large=700,walk=0: {'chunks': 43798, 'bits': 8800712404, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 batch=1: {'chunks': 46511, 'bits': 9067379059, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  3072/256 groups=1,large=40000,batch=33: {'chunks': 49224, 'bits': 9334045723, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+stage paths: 258 s, totals {'chunks': 49224, 'bits': 9334045723, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  N=1000000000000: {'chunks': 49547, 'bits': 9587039928, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  N=10000000000037: {'chunks': 49670, 'bits': 9683038559, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+  N=100000000000000: {'chunks': 49733, 'bits': 9732355068, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+stage large: 230 s, totals {'chunks': 49733, 'bits': 9732355068, 'false_pos': 0, 'false_neg': 0, 'special_bad': 0, 'never_copied': 0}
+T05_bitmap_oracle: revision f9a26ec131d33507, 49797 comparisons, 0 mismatches, 670 s. Stages ['exhaustive', 'paths', 'large']. Chunks compared 49733, bits compared 9732355068, false positives 0, false negatives 0, special-bit failures 0, chunks never copied 0.

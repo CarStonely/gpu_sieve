@@ -1,0 +1,624 @@
+% gpu_sieve5 technical report.
+% Compile with pdflatex (twice, for references) or tectonic.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Everything that depends on the released revision is defined here, once.
+% Test results belong to \revision; the timings were measured on \timedrevision.
+% When either changes, update them from results/benchmark_summary.md and
+% results/TEST_SUMMARY.md.
+% ---------------------------------------------------------------------------
+\newif\ifdraft
+\draftfalse
+\newcommand{\revision}{f9a26ec131d33507}
+\newcommand{\timedrevision}{76067142da67bc0b}
+\newcommand{\testdate}{8 December 2026}
+\newcommand{\repourl}{(\url{https://github.com/CarStonely/gpu_sieve})}
+% counting call, warm process, median seconds
+\newcommand{\tTwelve}{0.848}
+\newcommand{\tThirteen}{11.24}
+\newcommand{\tFourteen}{151.8}
+% process start to exit, median seconds
+\newcommand{\eTwelve}{3.70}
+\newcommand{\eThirteen}{14.04}
+\newcommand{\eFourteen}{154.8}
+
+\newcommand{\prog}{\texttt{gpu\_sieve5.py}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{\textbf{\texttt{gpu\_sieve5}: exact prime counting up to $10^{15}$\\ on one consumer GPU with a segmented bucket sieve}\\[4pt]
+\large Technical report}
+\author{CarStonely\thanks{This report has not been peer reviewed.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\ifdraft
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{\textbf{Draft.} The numbers in this draft may not be final.}}
+\end{center}
+\fi
+
+\begin{abstract}
+We describe \prog{}, a segmented sieve of Eratosthenes that runs entirely on an NVIDIA GPU and
+returns the exact number of primes below $N$ for any integer $N \le 10^{15}$. The program is a
+single Python file whose CUDA kernels are compiled at start-up. On an RTX~3070~Ti it counts the
+primes below $10^{12}$ in \tTwelve~s, below $10^{13}$ in \tThirteen~s and below $10^{14}$ in
+\tFourteen~s (median time of the counting call), which is about twenty times faster than the
+multi-threaded CPU sieve \emph{primesieve} on the same machine. We describe the design, report
+which optimisations were supported by measurement and which were rejected, and describe how the
+results were verified. The verification comprises comparisons with independent programs on more
+than 60{,}000 bounds, a bit-for-bit comparison of 9.7 billion sieve bits with a CPU sieve,
+counts per residue class in the manner of Oliveira e Silva, Herzog and Pardi~\cite{tos}, and a
+written correctness argument that was subsequently re-checked against the source code. The
+re-check found one defect in the program, which we describe. All measurements were made by one
+person on one machine and have not been reproduced independently.
+\end{abstract}
+
+\section{Introduction}
+
+The prime-counting function $\pi(N)$ can be computed in two quite different ways. Combinatorial
+algorithms in the tradition of Meissel, Lehmer, Lagarias, Miller, Odlyzko, Del\'eglise and
+Rivat~\cite{dr} obtain the count without enumerating the primes, and the program
+\emph{primecount}~\cite{primecount} computes $\pi(10^{13})$ in 0.03~s on the machine used here.
+A sieve is far slower, because it examines every number below $N$. It remains of interest for
+two reasons. A sieve is the only method that produces the primes themselves, so that
+computations on prime gaps, twin primes, the Goldbach conjecture or the distribution of primes
+in residue classes all rest on one, and counting is the simplest complete test of a sieve. In
+addition, a sieve and a combinatorial method have almost no code or mathematics in common, so
+that agreement between the two is strong evidence for both.
+
+This report describes a sieve that counts the primes $p < N$ on a single consumer graphics card.
+The aims were speed on ordinary hardware, a program short enough to be read in full, and a level
+of verification sufficient for its counts to be relied upon. Enumerating primes, sieving
+arbitrary intervals, using several GPUs and bounds above $10^{15}$ were outside the scope of the
+work.
+
+The report is organised as follows. Section~\ref{sec:background} reviews the segmented sieve and
+the bucket algorithm. Section~\ref{sec:design} describes the design of the program and
+Section~\ref{sec:measured} the measurements that led to it. Section~\ref{sec:verification}
+describes the verification and Section~\ref{sec:found} the defects it uncovered.
+Section~\ref{sec:results} gives timings, Section~\ref{sec:limits} states the limitations of the
+work, and Section~\ref{sec:repro} describes the accompanying repository.
+
+All measurements were made on one machine (Section~\ref{sec:results}), and the program runs on
+Windows only. The correctness argument is informal and has not been machine-checked.
+
+\section{Background}\label{sec:background}
+
+\paragraph{Segmented sieves.} The sieve of Eratosthenes removes the multiples of every prime up
+to $\sqrt{N}$, after which the remaining numbers are prime. A segmented sieve processes one short
+interval at a time so that the working memory stays within the fastest cache. A \emph{wheel}
+omits the multiples of the smallest primes from the representation altogether. With the wheel
+of 30, for example, only the eight residues coprime to 30 in each block of 30 numbers are stored.
+
+\paragraph{Large primes.} A prime much larger than the segment has a multiple in only a small
+fraction of the segments, and visiting every such prime in every segment costs more than the
+sieving itself. In the \emph{bucket} algorithm of Oliveira e Silva (Algorithm~1.2
+in~\cite{tos}), each large prime is instead filed under the segment in which its next multiple
+falls, and a segment examines only the primes filed under it. The CPU sieve
+\emph{primesieve}~\cite{primesieve} is a widely used implementation of this idea.
+
+\paragraph{GPU sieves.} \emph{CUDASieve}~\cite{cudasieve} is a GPU sieve that also uses buckets
+for large primes, and the present program follows the same general plan. The features specific
+to it are described in Sections~\ref{sec:design} and~\ref{sec:measured}. We did not survey GPU
+sieves systematically and make no claim about which is fastest.
+
+\section{Design}\label{sec:design}
+
+\subsection{Representation}
+
+Only numbers coprime to 30 are represented. The number at offset $x$ from the start of a chunk,
+which is always a multiple of 30, is assigned bit number $\lfloor 4x/15 \rfloor$. This formula
+maps the residues $1,7,11,13,17,19,23,29$ of each block of 30 onto bits $0$ to $7$ of
+successive bytes.
+
+A \emph{chunk} consists of 24{,}512 32-bit words (98{,}048 bytes) and covers 2{,}941{,}440
+consecutive numbers. It is held in the shared memory of one GPU thread block, which is the
+fastest memory available to a block, and is processed by the 1{,}024 threads of that block. A
+\emph{batch} consists of up to 1{,}024 chunks, or about $3\times 10^{9}$ numbers, and is handled
+by one round of kernel launches. Counting to $10^{13}$ requires 3{,}320 batches.
+
+\subsection{Classes of primes}
+
+The sieving primes are divided into four classes, which are treated differently
+(Table~\ref{tab:classes}). The boundary between medium and large primes is set at $7/8$ of the
+number of bits in a chunk, since a prime above this value has fewer than about one multiple per
+chunk. With the default settings there are 55{,}519 medium primes, and for $N = 10^{15}$ there
+are about 1.9 million large primes.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llp{8.2cm}@{}}
+\toprule
+Class & Primes (default) & Treatment \\
+\midrule
+Wheel & 2, 3, 5 & Not represented. \\
+Pattern & 7 to 47 & The combined pattern of three primes is periodic. Four such patterns are
+computed once and copied into every chunk. \\
+Medium & 53 to 686{,}336 & Sieved within each chunk by the threads of that chunk. \\
+Large & above 686{,}336 & Once per batch, each prime enumerates its multiples and places each
+one in the \emph{bucket} of the chunk that contains it. \\
+\bottomrule
+\end{tabular}
+\caption{The four classes of sieving primes.}\label{tab:classes}
+\end{table}
+
+\subsection{Processing of a batch}
+
+A batch is processed by five kernels, launched in the order shown in Figure~\ref{fig:kernels}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=5mm, >=Latex,
+  box/.style={draw, rounded corners=2pt, minimum height=8mm, inner xsep=5pt, font=\small\ttfamily}]
+\node[box] (prep) {prep};
+\node[box, right=of prep] (cnt) {bucket\_count};
+\node[box, right=of cnt] (scan) {bucket\_scan};
+\node[box, right=of scan] (sct) {bucket\_scatter};
+\node[box, right=of sct] (sv) {sieve};
+\draw[->] (prep) -- (cnt);
+\draw[->] (cnt) -- (scan);
+\draw[->] (scan) -- (sct);
+\draw[->] (sct) -- (sv);
+\node[below=3mm of prep, font=\footnotesize, align=center] {medium primes,\\ start values};
+\node[below=3mm of scan, font=\footnotesize, align=center] {large primes: hits per chunk,\\
+running totals, stored hits};
+\node[below=3mm of sv, font=\footnotesize, align=center] {one block per chunk\\ (a) patterns
+(b) bucket\\ (c) medium (d) count};
+\end{tikzpicture}
+\caption{The five kernels of one batch, in launch order.}\label{fig:kernels}
+\end{figure}
+
+The kernel \code{prep} computes, for every medium prime $p$, the exact 64-bit remainder of the
+first number of the batch minus one modulo $p$. From this value each chunk can locate the first
+multiple of $p$ that it contains using 32-bit arithmetic only.
+
+The kernels \code{bucket_count}, \code{bucket_scan} and \code{bucket_scatter} handle the large
+primes, whose multiples are enumerated twice. The first pass counts the hits that each chunk
+receives, a prefix sum converts the counts into the starting position of each chunk's bucket,
+and the second pass stores the hits. Because the sizes are known before anything is stored, the
+buckets are contiguous in a single buffer and can neither overflow nor leave gaps.
+
+The kernel \code{sieve} runs one thread block per chunk in four phases. It copies the patterns
+into the chunk, clears the bits listed in the chunk's bucket, sieves the medium primes, and
+finally counts the bits that remain set and adds the count to a 64-bit total. Every bit is
+cleared with an atomic AND, so the result does not depend on the order in which the threads
+execute, and the phases are separated by barriers. After the last batch the host adds the
+primes 2, 3, 5 and the pattern primes below $N$, which the bitmap does not represent.
+
+\subsection{Medium primes}
+
+The 32 threads of a GPU \emph{warp} execute the same instruction at the same time, and loops
+whose length differs between the threads of a warp cause the threads to diverge. In our
+measurements the cost of this divergence was several times that of the sieving itself. The
+medium primes are therefore grouped into \emph{work items} whose loops have the same length for
+every thread, and the items are distributed so that the 32 warps of a block receive
+approximately equal work.
+
+The multiples of $p$ that survive the wheel are the numbers $p \cdot m$ with $m$ coprime
+to 30. Grouped by $m \bmod 30$, they form eight \emph{runs}, and within a run consecutive
+multiples are $30p$ numbers, or exactly $8p$ bits, apart. Three types of work item are used.
+For $p < 600$, four primes share a warp and each thread processes one run of one prime. For
+$600 \le p < 20{,}000$, each thread of a warp is assigned one prime and processes its eight
+runs in succession. For $p \ge 20{,}000$ a prime has only a few multiples in a chunk, and each
+thread enumerates the multiples of its prime in increasing order.
+
+Two properties of this scheme account for most of its speed. First, since a run advances by $8p$
+bits, every fourth multiple lies exactly $p$ words further on and has the same bit mask, so
+that a run can be processed as four streams whose loop body consists of a comparison, an atomic
+AND and an addition. Second, the sieve kernel performs no division by a prime. The host
+stores $\lfloor 2^{32}/p \rfloor$ with each prime, and quotient and remainder are obtained
+from one multiplication followed by one correction step.
+
+\subsection{Large primes}
+
+Each large prime carries one 64-bit state word from batch to batch. The word holds the next
+multiplier $m$ (43 bits) together with the position of the next multiplier that is coprime to
+7, 11 and 13. Multiples $p\cdot m$ with $m$ divisible by 7, 11 or 13 are not stored, because the
+first pattern has already cleared them. This removes
+$1 - \tfrac{6}{7}\cdot\tfrac{10}{11}\cdot\tfrac{12}{13} \approx 28\%$ of the bucket entries.
+
+The two passes over the large primes are implemented differently. \code{bucket_count} steps
+through a table of the 5{,}760 gaps of the wheel of $30030 = 2\cdot3\cdot5\cdot7\cdot11\cdot13$
+and so never visits a multiple that will be skipped. \code{bucket_scatter} uses the wheel of 30
+and identifies the multiples to skip with three small counters. Using the table in the scatter
+kernel as well was 25\% slower. That kernel is limited by its two memory operations per hit,
+and the table look-up adds a third.
+
+\subsection{Implementation}
+
+The host program is written in Python. The CUDA source is a string in the same file, which is
+compiled at start-up with NVRTC, the runtime compiler distributed with PyTorch, and launched
+through the CUDA driver library by means of \code{ctypes}. PyTorch itself is used only to create
+the GPU context and to allocate memory, and no CUDA toolkit needs to be installed. The two
+libraries are loaded by their Windows names, which is the reason the program does not run on
+Linux in its present form.
+
+\section{Performance analysis}\label{sec:measured}
+
+The design described above resulted from three rounds of profiling and paired timing
+experiments. Each variant was run alternately with its baseline in the same process, the count
+of every run was checked, and no run was discarded. The starting point, version~4 of the
+program, required 13.6~s for $10^{13}$, and the final program requires 11.3~s. At $10^{14}$ the
+last round of changes alone reduced the time from 183~s to 153~s.
+
+\subsection{Distribution of the running time}
+
+Table~\ref{tab:profile} shows how the running time of version~4 was divided among the kernels.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Share of the running time & $10^{12}$ & $10^{13}$ & $10^{14}$ \\
+\midrule
+Sieve kernel & 92.5\% & 81.3\% & 63.9\% \\
+Three bucket kernels & 4.5\% & 18.4\% & 35.8\% \\
+Prep kernel and host & 3.0\% & 0.5\% & 0.2\% \\
+\bottomrule
+\end{tabular}
+\caption{Division of the running time of version~4.}\label{tab:profile}
+\end{table}
+
+Two observations guided the subsequent work. First, the sieve kernel is limited by memory
+access and to a much smaller extent by arithmetic. Late in a run to $10^{13}$, up to 30\% of its
+time was spent waiting for prime records, bucket entries and pattern words to arrive from global
+memory. Changes that reduced the number of memory reads or issued them earlier were effective,
+whereas changes to the arithmetic were not. Second, the buckets are costly in relation to the
+work they do. At $10^{13}$ they account for 3.8\% of all bit clearings, but their kernels
+consumed 18\% of the running time, and this share increases with $N$.
+
+\subsection{Optimisations retained}
+
+Table~\ref{tab:kept} lists the changes that were retained, with the gain each produced when it
+was introduced. The gains are not additive. Four changes that had measured 7.2\% in total when
+applied separately gave 6.1\% when applied together.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}p{10.6cm}r@{}}
+\toprule
+Change & Gain at $10^{13}$ \\
+\midrule
+Per-batch start value read together with the prime instead of afterwards & 4.2\% \\
+Wheel of 30030 in the count kernel (the scatter kernel keeps the wheel of 30), and eight reads
+issued in the bucket scan before the first is used & 4.3\% together \\
+Table entry of the next work item requested while the current item is processed & 3.0\% \\
+Loop bound of a walk item supplied by the host in spare bits of the entry & 2.1\% \\
+Four streams per run with a fixed mask & 1.5\% (5.1\% at $10^{12}$) \\
+One 16-byte record per prime in place of three arrays & 1.1\% \\
+Bucket entries and pattern words read four at a time & 0.8\% and 0.7\% \\
+Bucket cut-off at $7/8$ of the bits of a chunk & 0.2\% (1.7\% at $10^{12}$) \\
+\bottomrule
+\end{tabular}
+\caption{Changes retained in the final program.}\label{tab:kept}
+\end{table}
+
+\subsection{Approaches rejected}
+
+Several changes that appeared promising were slower when measured, and we record them here.
+
+A wheel of 210 for the medium primes clears one seventh fewer bits but requires six set-up
+computations per run in place of one, and it was slower at both sizes tested. Loops without
+branches require idle threads to write to a harmless location. With a single shared spare word,
+the atomic updates of those threads collide and are serialised, which made the kernel 15 to 22\%
+slower. Carrying the position of each prime from one chunk to the next, in place of recomputing
+it, was 19\% slower with 8 bytes of state per prime and 55\% slower with 16 bytes, because the
+per-block state no longer fits in the cache.
+
+As noted in Section~\ref{sec:design}, the wheel of 30030 was 25 to 29\% slower in the scatter
+kernel. Fetching the prime data of a work item one item in advance was 13\% slower at $10^{12}$,
+and at $10^{13}$ it was inferior to reading the two values of a prime together. Raising the
+bucket cut-off was 5\% slower at $1.5$ times the default and 23\% slower at 4 times, since a
+prime with fewer than one multiple per chunk still incurs its set-up cost in every chunk.
+Testing a bit before clearing it, fixed-size buckets, single-pass buckets with a shared counter,
+and a shared work queue for the warps were also tried, and none was faster.
+
+\section{Verification}\label{sec:verification}
+
+Agreement of a count with a published value is weak evidence of correctness, since many
+incorrect bitmaps contain the correct number of bits. The tests therefore compare results at
+several levels of detail, in every case with programs that share no code with the sieve.
+
+\subsection{Tests}
+
+Table~\ref{tab:tests} summarises the tests and the number of comparisons made by each on the
+released revision. All comparisons agreed. In addition, a run of the unmodified program at
+$N = 10^{15}$ returned 29{,}844{,}570{,}422{,}669, which is the published value of
+$\pi(10^{15})$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lp{9.4cm}r@{}}
+\toprule
+Test & Comparison & Number \\
+\midrule
+T01 & Published values of $\pi(10^k)$ up to $10^{14}$, in fresh processes & 60 \\
+T02 & Every bound from 0 to 20{,}000 against a simple sieve, for four chunk sizes & 50{,}022 \\
+T03 & Seeded random bounds up to $10^{14}$ against a simple sieve, primecount and primesieve & 1{,}348 \\
+T04 & Bounds adjacent to every internal boundary (words, chunks, batches, squares of primes, thresholds) & 1{,}399 \\
+T05 & The bitmap of the GPU against a CPU sieve, bit for bit: 49{,}733 complete chunks, 9.7 billion bits, and windows up to $10^{15}$ & 49{,}888 \\
+T06 & Equality of the result for 15 combinations of chunk size and thread count with 22 settings each & 9{,}208 \\
+T07 & NVIDIA compute-sanitizer: memcheck, racecheck, initcheck, synccheck & 47 \\
+T08 & Individual components: wheel tables, reciprocal division on the device, patterns, start positions, loop bounds, dispatch of work items, bucket contents & 10 \\
+T09 & Exact parsing of the bound and rejection of all input outside the supported range, including non-integer settings & 4{,}146 \\
+T10 & Identical counts and identical bitmaps in repeated runs & 72 \\
+T11 & 45-minute soak test in one process with monitoring of memory use & 10{,}591 \\
+T16 & Number of primes per residue class (Section~\ref{sec:residue}) & 87{,}942 \\
+T17 & Repeated creation and release of the compiled kernels, including error paths, with monitoring of memory use (two runs) & 28 \\
+\bottomrule
+\end{tabular}
+\caption{Tests carried out on revision \texttt{\revision}.}\label{tab:tests}
+\end{table}
+
+\subsection{Negative controls}
+
+To establish that the tests are capable of failing, eight deliberately defective variants of
+the program were subjected to the same tests. The defects were incorrect wheel gaps, one loop
+iteration too few, a first multiple displaced by one, an omitted bucket entry, a pattern
+shifted by one bit, the number 1 counted as a prime, an unmasked final partial word, and an
+incorrect division constant. All eight were detected. The first version of one control was
+itself too weak to detect the defect it introduced. It was strengthened, and the unsuccessful
+first attempt has been kept in the raw results.
+
+\subsection{Counts by residue class}\label{sec:residue}
+
+Oliveira e Silva, Herzog and Pardi~\cite{tos} verified the number of primes in every interval
+of length $10^{12}$ against an independent combinatorial count. They report that a later
+comparison of the numbers of primes congruent to 1 and to 3 modulo 4 with published values
+nevertheless revealed a discrepancy of one in each of two classes, in an interval that the
+earlier checks had passed. A comparison of totals cannot detect an error of this kind, in which
+one missed prime and one composite counted as prime cancel. The authors subsequently compared
+the counts in all 32 residue classes modulo 120 with an independent program.
+
+The tests of the present program were subject to the same weakness wherever only totals were
+compared, and a test of this type was therefore added. A 32-bit word of the bitmap covers 120
+numbers and every chunk begins at a multiple of 120. Bit position $b$ of every word
+consequently belongs to a fixed residue class modulo 120, and the 32 positions correspond to
+the 32 classes coprime to 30. A test build of the kernel counts the surviving bits separately
+for each position.
+
+At $10^{10}$, $10^{11}$, $10^{12}$ and six random bounds, the 32 class counts were compared
+with those of a separate and deliberately simple CPU sieve, and no class differed. The counts
+were also reduced to classes modulo 4 and compared with the values published in the
+OEIS~\cite{oeis}, at $10^{15}$ on the released revision and from $10^{10}$ to $10^{14}$ on the
+preceding revision, again without any difference. As a control, a build in which one prime was
+suppressed and one composite counted in its place left the total unchanged, and the class test
+reported both classes.
+
+The run to $10^{15}$ was interrupted when the machine entered sleep mode and continued after it
+resumed. The test script then failed to start primecount for its final comparison of the total.
+The two class counts had been compared before this failure, and together with the prime 2 they
+sum to $\pi(10^{15})$. The run was not repeated.
+
+\subsection{Correctness argument}
+
+A written argument (\code{docs/CORRECTNESS_PROOF.md}) relates each claim to the source lines
+that implement it. It covers the wheel formula, the reciprocal division, each method of clearing
+bits, an induction over the batches for the bucket state, the counting, concurrency and the
+ranges of all integer quantities. It also states its unproved assumptions, which concern the
+compiler, the hardware and the semantics of CUDA and of the Python libraries used.
+
+The argument was subsequently checked a second time in three separate passes, covering the
+wheel, patterns and counting, the medium primes, and the large primes. Each pass compared the
+text with the code line by line and constructed its own CPU model of the corresponding part of
+the kernel for comparison with brute force. The models were exercised on about 44{,}000 cases
+for patterns and counting, 193{,}000 chunk runs for the medium primes and 3{,}400 complete runs
+for the buckets, including samples at $10^{15}$, and agreed with brute force in every case. The
+passes nevertheless produced three kinds of finding.
+
+The first was a defect in the program. A tuning parameter passed through the Python interface as
+a floating-point NaN was accepted, with the effect that every sieving prime above the pattern
+primes was silently omitted and 13{,}912 numbers below $10^{5}$ were reported as prime in place
+of 9{,}592. The defect could not be triggered from the command line or by any integer setting.
+All settings are now required to be integers.
+
+The second was an incorrect statement in the argument. Idle threads of the scatter kernel read
+the state word of the last prime at a time when its owner might be writing it. The value read
+was never used, so that no result could depend on it, but the argument had asserted that no such
+access occurs. The read has been removed. The sanitizer could not have reported it, because its
+race detection is restricted to shared memory.
+
+The third consisted of gaps in the argument, that is, steps that were true but had not been
+demonstrated. An example is the claim that a 32-bit word index cannot wrap around and fall
+within the chunk again. These steps are now written out, and where a step depends on a finite
+fact, a component test verifies that fact.
+
+This second check was not carried out by an independent party. The argument has not been
+reviewed by anyone other than the author and has not been machine-checked. The complete list of
+findings is given in \code{results/proof_review.md}.
+
+\section{Defects found}\label{sec:found}
+
+The verification uncovered the following defects, listed in the order in which they were found.
+None of the tests at any stage produced an incorrect count for an integer bound with integer
+settings.
+
+\begin{enumerate}
+\item The bound was parsed by way of a floating-point number. The conversion is exact up to
+$2^{53}$, so that no result in the supported range was affected, but the bound is now converted
+exactly.
+\item Two guards on the sizes of bit fields were weaker than the code requires. Neither could be
+violated with the default settings. Both are now exact.
+\item Internal checks were written as \code{assert} statements, which Python removes when run
+with the option \code{-O}. They have been replaced by explicit errors that name the setting to
+be changed.
+\item Unsupported chunk sizes and thread counts caused incidental errors in place of a
+diagnostic message.
+\item A non-integer setting could produce an incorrect count (Section~\ref{sec:verification}).
+\item The scatter kernel contained an unsynchronised read of a value that was not used
+(Section~\ref{sec:verification}).
+\item One 32-bit product was protected only by the refusal of the GPU to allocate an oversized
+chunk. An explicit check has been added.
+\item The compiled kernels were never released. A process that created the sieve object 150
+times grew by 62~MB of host memory and 8~MB of GPU memory. A normal run creates the object once
+and then exits, and the soak test reuses a single object, so that neither could reveal the
+leak. It was found during a review against a release checklist. The compiler program and the
+loaded module are now released explicitly, and test T17 measures the memory use.
+\end{enumerate}
+
+\section{Results}\label{sec:results}
+
+\subsection{Experimental setup}
+
+The measurements were made on a PC with an NVIDIA GeForce RTX~3070~Ti (8~GB, driver 577.00) and
+an Intel Core i9-11900K, running Windows~10, Python~3.14 and PyTorch~2.11.0 with CUDA~12.8. The
+GPU was otherwise idle. The count returned by every timed run was checked, and no run was
+excluded.
+
+The timings in this section were measured on revision \texttt{\timedrevision}, which
+immediately precedes the release, and were not repeated on the release. Since the release has
+different machine code (Section~\ref{sec:found}), the two revisions were also timed against
+each other, alternating within one session. The release required 0.99, 0.94 and 1.00 times the
+time of its predecessor at $10^{12}$, $10^{13}$ and $10^{14}$ respectively. The desktop was in
+use during that session, so the comparison supports the statement that the release is no slower
+but does not show it to be faster.
+
+\subsection{Timings}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$N$ & Counting call (s) & Process start to exit (s) & Runs & Numbers per second \\
+\midrule
+$10^{12}$ & \tTwelve   & \eTwelve   & 15 & $1.18\times10^{12}$ \\
+$10^{13}$ & \tThirteen & \eThirteen & 10 & $8.9\times10^{11}$ \\
+$10^{14}$ & \tFourteen & \eFourteen & 3  & $6.6\times10^{11}$ \\
+\bottomrule
+\end{tabular}
+\caption{Median timings of \prog{}.}\label{tab:timing}
+\end{table}
+
+Table~\ref{tab:timing} reports two different clocks. The \emph{counting call} is the single
+synchronised call that performs the sieving, measured in a process that is already running. It
+includes the generation of the base primes, the construction of all tables and the allocation
+of GPU memory. The time from \emph{process start to exit} is the time a user waits after
+entering the command. It exceeds the counting call by about 2.8~s, which are spent starting
+Python, importing PyTorch, compiling the kernels and executing a short warm-up. The variation
+between runs is small, and all 30 samples of the counting call at $10^{13}$ lie between 11.20
+and 11.32~s. A single run at $10^{15}$ on the release took 44.8 minutes. The GPU was not
+verified to be idle during that run, and the figure should not be read as a benchmark.
+
+\subsection{Comparison with other programs}
+
+Table~\ref{tab:others} compares \prog{} with three other programs on the same machine.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Program & $10^{12}$ & $10^{13}$ \\
+\midrule
+\prog{}, counting call & 0.85 s & 11.24 s \\
+primesieve 12.18 (CPU, 16 threads) & 17.8 s & 210 s \\
+CUDASieve (GPU, in a Linux container) & 29.3 s & 1{,}190 s \\
+primecount 9.1 (combinatorial) & 0.03 s & 0.03 s \\
+\bottomrule
+\end{tabular}
+\caption{Timings of other programs on the same machine.}\label{tab:others}
+\end{table}
+
+Among the sieves, primesieve provides the most direct comparison, since it ran natively on the
+same machine with all 16 hardware threads. The counting call of \prog{} is 21 and 19 times
+faster at $10^{12}$ and $10^{13}$, and the complete process is 4.8 and 15 times faster.
+
+CUDASieve is a Linux program. It was built without modification and run in a Linux container
+that accesses the same GPU through Docker Desktop on Windows. In this configuration it was 2.4
+to 4.3 times slower than the figures its documentation gives for an older card. The cause was
+not established. One of its six runs at $10^{13}$ returned an incorrect count shortly after a
+driver error had been logged. The figures in Table~\ref{tab:others} therefore describe
+CUDASieve as it ran on this machine, do not allow conclusions about its performance on Linux,
+and do not support any statement about which GPU sieve is fastest.
+
+primecount answers the same question by a combinatorial method and is far faster than any
+sieve. It is included for reference.
+
+\section{Limitations}\label{sec:limits}
+
+The results have not been reproduced independently. All measurements were made by one person on
+one machine, and reports from other hardware would be welcome. The correctness argument is
+informal, has not been machine-checked, and has not been reviewed by anyone other than the
+author.
+
+The program was tested on one GPU model with one driver version under Windows. Its behaviour on
+other cards follows from the argument but has not been tested. The default chunk size requires
+98{,}048 bytes of shared memory per block.
+
+Coverage of the upper end of the supported range is limited. Between $10^{14}$ and $10^{15}$
+the evidence consists of two complete runs to $10^{15}$ (one of the unmodified program and one
+counted by residue class), 79 windowed comparisons of counts and 67 chunk bitmaps.
+
+The GPU used has no error-correcting memory. As emphasised in~\cite{tos}, long computations
+occasionally return incorrect results because of hardware faults, and a result of any
+importance should be computed twice or compared with primecount.
+
+Finally, the program only counts. It does not output primes and does not sieve arbitrary
+intervals.
+
+\section{Reproducibility}\label{sec:repro}
+
+The repository \repourl{} contains the program, all test and benchmark scripts, the raw result
+of every comparison (one row per comparison), the sanitizer logs, the correctness argument and
+a guide that lists the exact versions and commands required (\code{docs/REPRODUCIBILITY.md}). A
+release is identified by the first 16 hexadecimal digits of the SHA-256 hash of \prog{}. The
+test results in this report refer to revision \texttt{\revision}, tested on \testdate, and the
+timings to revision \texttt{\timedrevision}. The third-party programs used for comparison are
+not included. The program is released under the MIT licence.
+
+\section{Conclusion}
+
+We have described a segmented bucket sieve that counts the primes below $10^{13}$ in about 11~s
+and below $10^{14}$ in about 152~s on a single consumer GPU, together with the measurements that
+shaped its design and the tests applied to it. The profile showed the sieve to be limited by
+memory access, and the optimisations that proved effective were those that reduced or reordered
+memory reads. The comparison by residue class closed a gap that comparisons of totals leave
+open, and the second check of the correctness argument found a defect that no test had
+exercised. The principal open items are an independent reproduction of the results, a port to
+Linux, and measurements on other GPUs.
+
+\begin{thebibliography}{9}
+
+\bibitem{tos} T.~Oliveira e Silva, S.~Herzog and S.~Pardi, \emph{Empirical verification of the
+even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$}, Mathematics of
+Computation \textbf{83} (2014), no.~288, 2033--2060.
+
+\bibitem{dr} M.~Del\'eglise and J.~Rivat, \emph{Computing $\pi(x)$: the Meissel, Lehmer,
+Lagarias, Miller, Odlyzko method}, Mathematics of Computation \textbf{65} (1996), no.~213,
+235--245.
+
+\bibitem{primesieve} K.~Walisch, \emph{primesieve}: fast prime number generator, version 12.18.
+\url{https://github.com/kimwalisch/primesieve}
+
+\bibitem{primecount} K.~Walisch, \emph{primecount}: fast prime counting function
+implementations, version 9.1. \url{https://github.com/kimwalisch/primecount}
+
+\bibitem{cudasieve} C.~Seizert, \emph{CUDASieve}: a GPU accelerated implementation of the
+segmented sieve of Eratosthenes, commit \texttt{53433f4}.
+\url{https://github.com/curtisseizert/CUDASieve}
+
+\bibitem{oeis} The On-Line Encyclopedia of Integer Sequences, sequences A006880 ($\pi(10^n)$),
+A091098 and A091099 (primes of the forms $4k+1$ and $4k+3$ below $10^n$).
+\url{https://oeis.org}
+
+\end{thebibliography}
+
+\end{document}

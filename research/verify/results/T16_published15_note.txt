@@ -1,0 +1,25 @@
+T16, stage published15 (classes modulo 4 at 10^15), on revision f9a26ec131d33507, 8 December 2026.
+
+What is recorded: two rows in raw_results.csv, both passing.
+    primes 4k+1 below 10^15: GPU 14922284735484, published (OEIS A091098) 14922284735484
+    primes 4k+3 below 10^15: GPU 14922285687184, published (OEIS A091099) 14922285687184
+With the prime 2 these add up to 29844570422669, the published value of pi(10^15).
+
+What went wrong: the script exited with an error after writing those rows, so it wrote no summary
+line and the two rows are not in the comparison count of TEST_SUMMARY.md. Its last step compares the
+total with primecount, and primecount.exe did not start (Windows exit status 0xC0000142, "DLL
+initialisation failed"). The traceback is in T16_published15_run.log. Run by hand afterwards,
+`primecount 999999999999999` prints 29844570422669.
+
+The duration in the log (44,196 s) is not the running time. The PC went to sleep at 03:07 and woke
+at 14:40 (Windows System log, Kernel-Power events), 11 h 33 min, in the middle of this run; about
+43 minutes were spent computing. The GPU run continued after the wake-up and its class counts are
+the ones above. The failure to start primecount came 14 minutes after the wake-up and may be
+related to it; that was not established.
+
+The stage was not repeated. The plain run of `python gpu_sieve5.py 1e15` that followed
+(full_run_1e15.txt) ran without interruption and returned the published count.
+On this revision the comparison with the published counts by class modulo 4 was made at 10^15 only.
+The comparisons at 10^10 .. 10^14 (stage "published") were made on the previous release
+76067142da67bc0b and are listed among the runs on earlier revisions; on this revision 10^10, 10^11
+and 10^12 are covered class by class modulo 120 against the CPU sieve (stage "full").

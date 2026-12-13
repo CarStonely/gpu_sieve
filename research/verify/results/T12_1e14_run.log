@@ -1,0 +1,15 @@
+cold  end_to_end N=100000000000000 run 0: 154.6928 s  count ok
+cold  printed    N=100000000000000 run 0: 151.8080 s  count ok
+cold  end_to_end N=100000000000000 run 1: 154.8449 s  count ok
+cold  printed    N=100000000000000 run 1: 152.0000 s  count ok
+cold  end_to_end N=100000000000000 run 2: 154.8259 s  count ok
+cold  printed    N=100000000000000 run 2: 151.9570 s  count ok
+warm  wall       N=100000000000000 run 0: 151.9359 s  count ok
+warm  wall       N=100000000000000 run 1: 151.7641 s  count ok
+warm  wall       N=100000000000000 run 2: 151.7612 s  count ok
+event gpu_events N=100000000000000 run 0: 152.3115 s  count ok
+event wall_with_events N=100000000000000 run 0: 152.3806 s  count ok
+event gpu_events N=100000000000000 run 1: 152.2899 s  count ok
+event wall_with_events N=100000000000000 run 1: 152.3589 s  count ok
+event gpu_events N=100000000000000 run 2: 152.3089 s  count ok
+event wall_with_events N=100000000000000 run 2: 152.3780 s  count ok

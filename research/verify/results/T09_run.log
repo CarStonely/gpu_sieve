@@ -1,0 +1,27 @@
+shape 24512/100: SettingsError - threads not a multiple of 32 (threads must be a multiple of 32 from 32 to 1024, got 100)
+shape 24512/2048: SettingsError - more than 1,024 threads (threads must be a multiple of 32 from 32 to 1024, got 2048)
+shape 30000/1024: SettingsError - chunk larger than shared memory (a chunk of 30000 words needs 120000 bytes of shared memory, which this)
+shape 0/1024: SettingsError - empty chunk (seg_words must be at least 1, got 0)
+shape -8/1024: SettingsError - negative chunk (seg_words must be at least 1, got -8)
+shape 24512/0: SettingsError - no threads (threads must be a multiple of 32 from 32 to 1024, got 0)
+shape 24512/-32: SettingsError - negative threads (threads must be a multiple of 32 from 32 to 1024, got -32)
+shape 24512.0/1024: TypeError - chunk size not an integer ('float' object cannot be interpreted as an integer)
+shape 24512/16: SettingsError - fewer than 32 threads (threads must be a multiple of 32 from 32 to 1024, got 16)
+shape 8947849/1024: SettingsError - chunk span would not fit the kernel's 32-bit offsets (seg_words must be at most 8947848, got 8947849)
+setting {'large': 100} at 1000000000000000: SettingsError - multiplier would need more than 43 bits (--large is too small for this N: a multiplier would not fit in 43 bits)
+setting {'large': 1000000000} at 1000000000000000: SettingsError - more medium primes than the work-item table holds (too many medium primes for the work-item table; use a smaller --large)
+setting {'bucket_threads': 100} at 1000000000: SettingsError - bucket threads not a multiple of 32 (bucket_threads must be a multiple of 32 from 32 to 1024, got 100)
+setting {'bucket_threads': 0} at 1000000000: SettingsError - no bucket threads (bucket_threads must be a multiple of 32 from 32 to 1024, got 0)
+setting {'bucket_threads': 2048} at 1000000000: SettingsError - more than 1,024 bucket threads (bucket_threads must be a multiple of 32 from 32 to 1024, got 2048)
+setting {'large': nan}: TypeError
+setting {'large': 1000.5}: TypeError
+setting {'large': 1000000.0}: TypeError
+setting {'large': '1000'}: TypeError
+setting {'large': inf}: TypeError
+setting {'batch': 2.0}: TypeError
+setting {'groups': 2.0}: TypeError
+setting {'t1': nan}: TypeError
+setting {'t2': 600.0}: TypeError
+setting {'walk': inf}: TypeError
+setting {'bucket_threads': 512.0}: TypeError
+T09_input_bounds: revision f9a26ec131d33507, 4146 comparisons, 0 mismatches, 41 s.

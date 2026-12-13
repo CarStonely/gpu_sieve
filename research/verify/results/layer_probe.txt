@@ -1,0 +1,10 @@
+﻿GPU before: NVIDIA GeForce RTX 3070 Ti, 577.00, 43, 40.69 W, 615 MHz, 44 %, 1818 MiB
+repeat 0 windows  : median 0.4256 s per launch, min 0.4133, max 0.6287, total 6.837 s over 15 launches, sum 24543069155
+repeat 0 container: median 0.5554 s per launch, min 0.4162, max 0.7430, total 8.255 s over 15 launches, sum 24543069155
+repeat 1 windows  : median 0.4495 s per launch, min 0.4286, max 0.5527, total 6.936 s over 15 launches, sum 24543069155
+repeat 1 container: median 0.4635 s per launch, min 0.4275, max 0.5024, total 6.937 s over 15 launches, sum 24543069155
+repeat 2 windows  : median 0.4415 s per launch, min 0.4200, max 0.5670, total 6.870 s over 15 launches, sum 24543069155
+repeat 2 container: median 0.4443 s per launch, min 0.4086, max 0.5330, total 6.675 s over 15 launches, sum 24543069155
+
+median per launch: windows 0.4415 s, container 0.4635 s, container / windows = 1.050
+same sum on every run: True {24543069155}

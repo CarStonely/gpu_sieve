@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Third-party programs and downloads used by the tests (get them as described in
+# research/verify/docs/REPRODUCIBILITY.md; they are not part of this repository)
+primecount_dl/
+primesieve_dl/
+sanitizer_dl/
+nsight_dl/
+cudasieve_dl/
+
+# Generated while running the tests
+research/verify/cudasieve/_job.sh
+release/

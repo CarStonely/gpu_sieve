@@ -1,0 +1,19 @@
+=== 2026-12-07 18:09:16 start
+
+0 %, 1602 MiB, 210 MHz, 21.18 W, 40
+GPU before: NVIDIA GeForce RTX 3070 Ti, 577.00, 40, 21.18 W, 210 MHz, 0 %, 1602 MiB
+CUDASieve cli N=10000000000000 run 0: 1185.9906 s  count ok
+CUDASieve cli N=10000000000000 run 1: 1186.9243 s  count ok
+GPU before: NVIDIA GeForce RTX 3070 Ti, 577.00, 49, 111.24 W, 2055 MHz, 0 %, 1591 MiB
+gpu_sieve5.py end_to_end N=10000000000000 run 0: 15.1248 s  count ok
+gpu_sieve5.py printed N=10000000000000 run 0: 11.1880 s  count ok
+gpu_sieve5.py end_to_end N=10000000000000 run 1: 14.0802 s  count ok
+gpu_sieve5.py printed N=10000000000000 run 1: 11.2050 s  count ok
+=== driver events since 2026-12-07 18:09
+-- nvlddmkm events in the last 30 days, by day and id --
+2026-11-13 id=153  x4
+2026-12-06 id=13  x3
+2026-12-06 id=153  x20
+2026-12-07 id=153  x1
+-- end --
+=== 2026-12-07 18:49:26 end

@@ -1,0 +1,7 @@
+start 01:42:51
+T07_calibration exit 0 after 25 s: T07_calibration: revision f9a26ec131d33507, 4 comparisons, 0 mismatches, 25 s. 1 workloads x 4 tools.
+T07 exit 0 after 564 s: T07_sanitizer: revision f9a26ec131d33507, 43 comparisons, 0 mismatches, 564 s. 11 workloads x 4 tools.
+T11 exit 0 after 2703 s: T11_soak: revision f9a26ec131d33507, 10591 comparisons, 0 mismatches, 2700 s. 10184 iterations in 45 min. Process working set (median MB): first quarter 644, last quarter 645, peak 645. Committed: fir
+T16_published15 exit 1 after 44196 s: subprocess.CalledProcessError: Command '['<path cut off in the log>
+full 10^15 run: GPUv5   N=1000000000000000 primes=29844570422669 time=2687.305s  (chunk=95KB threads=1024 max batch=1024 groups=4 t1=0 t
+end 15:39:13

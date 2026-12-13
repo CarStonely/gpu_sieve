@@ -1,0 +1,20 @@
+full N=10000000000 seg_words=24512 {}: total 455052511, classes wrong: none
+full N=10000000000 seg_words=24512 {'large': 200000}: total 455052511, classes wrong: none
+full N=10000000000 seg_words=24512 {'batch': 7}: total 455052511, classes wrong: none
+full N=10000000000 seg_words=16384 {}: total 455052511, classes wrong: none
+full N=10000000000 seg_words=12256 {'groups': 2}: total 455052511, classes wrong: none
+full N=100000000000 seg_words=24512 {}: total 4118054813, classes wrong: none
+full N=1000000000000 seg_words=24512 {}: total 37607912018, classes wrong: none
+full N=1000000000000 seg_words=12256 {}: total 37607912018, classes wrong: none
+full N=3194868639 seg_words=24512 {}: total 153366316, classes wrong: none
+full N=3890934601 seg_words=24512 {}: total 185026447, classes wrong: none
+full N=8195236813 seg_words=24512 {}: total 376341019, classes wrong: none
+full N=2358961373 seg_words=24512 {}: total 114917784, classes wrong: none
+full N=7945148521 seg_words=16384 {'large': 300000, 'batch': 100}: total 365377008, classes wrong: none
+full N=7956547667 seg_words=16384 {'large': 300000, 'batch': 100}: total 365877091, classes wrong: none
+published N=10^10: 4k+1 227523275 (ok), 4k+3 227529235 (ok), total 455052511, 0.268 s
+published N=10^11: 4k+1 2059020280 (ok), 4k+3 2059034532 (ok), total 4118054813, 0.115 s
+published N=10^12: 4k+1 18803924340 (ok), 4k+3 18803987677 (ok), total 37607912018, 1.044 s
+published N=10^13: 4k+1 173032709183 (ok), 4k+3 173032827655 (ok), total 346065536839, 13.548 s
+published N=10^14: 4k+1 1602470783672 (ok), 4k+3 1602470967129 (ok), total 3204941750802, 166.630 s
+T16_residue_classes: revision 76067142da67bc0b, 511 comparisons, 0 mismatches, 320 s. Stages: full published.

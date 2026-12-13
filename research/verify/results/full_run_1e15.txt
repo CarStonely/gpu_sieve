@@ -1,0 +1,23 @@
+Full count at the upper limit of the supported range.
+
+command:   python gpu_sieve5.py 1e15            (default settings, fresh process)
+date:      8 December 2026, started 14:54:20, finished 15:39:13
+revision:  f9a26ec131d33507  (the release)
+output:    N=1000000000000000 primes=29844570422669
+expected:  29844570422669  (published value of pi(10^15); primecount 9.1 gives the same)
+result:    MATCH
+time:      2687.3 s as printed by the program (44.8 minutes). One run, not a benchmark: the GPU
+           was not checked to be idle. When it started, 1,398 MiB of GPU memory were in use by
+           other programs and the GPU showed 1 % utilisation at 58 C.
+log:       full_run_1e15_run.log
+
+
+Earlier run, kept for the record:
+
+date:      7 December 2026, started 12:55:14
+revision:  9668b7acd637c69a  (two revisions before the release; its compiled kernels are
+           byte-identical to those of 76067142da67bc0b, see release_cubin_identity.txt)
+output:    N=1000000000000000 primes=29844570422669
+result:    MATCH
+time:      3487.8 s as printed by the program. NOT a benchmark: four other test programs were
+           using the GPU for most of that run.

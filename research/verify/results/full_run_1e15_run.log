@@ -1,0 +1,4 @@
+started 2026-12-08 14:54:20
+58, 1 %, 1398 MiB
+GPUv5   N=1000000000000000 primes=29844570422669 time=2687.305s  (chunk=95KB threads=1024 max batch=1024 groups=4 t1=0 t2=600 walk=20000, compile 0.51s)
+exit 0 finished 2026-12-08 15:39:13

@@ -1,0 +1,112 @@
+﻿docker : #0 building with "desktop-linux" instance using docker driver
+At line:1 char:491
++ ... 06-650e53"; docker build --progress=plain -t cudasieve-bench:53433f4  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.75kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for 
+docker.io/nvidia/cuda@sha256:001469ea0f3dec85a1ca929aeea3b58ae369d4c11228b10aec1f642bb6ca7a6f
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/nvidia/cuda@sha256:001469ea0f3dec85a1ca929aeea3b58ae369d4c11228b10aec1f642bb6ca7a6f
+#4 resolve docker.io/nvidia/cuda@sha256:001469ea0f3dec85a1ca929aeea3b58ae369d4c11228b10aec1f642bb6ca7a6f 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 285B done
+#5 DONE 0.0s
+
+#6 [4/6] RUN mkdir -p /opt/cuda  && for f in /dl/*.tar.xz; do tar -xJf "$f" -C /opt/cuda --strip-components=1; done  
+&& ln -s lib /opt/cuda/lib64  && cd /opt && unzip -q /dl/CUDASieve-53433f46b759b5c5cc31f7979ac510203354d489.zip  && mv 
+CUDASieve-53433f46b759b5c5cc31f7979ac510203354d489 cudasieve
+#6 CACHED
+
+#7 [3/6] COPY cuda_nvcc-linux-x86_64-12.8.93-archive.tar.xz      cuda_cudart-linux-x86_64-12.8.90-archive.tar.xz      
+cuda_profiler_api-linux-x86_64-12.8.90-archive.tar.xz      CUDASieve-53433f46b759b5c5cc31f7979ac510203354d489.zip /dl/
+#7 CACHED
+
+#8 [2/6] RUN apt-get update  && apt-get install -y --no-install-recommends g++ make unzip xz-utils  && rm -rf 
+/var/lib/apt/lists/*
+#8 CACHED
+
+#9 [5/6] WORKDIR /opt/cudasieve
+#9 CACHED
+
+#10 [6/6] RUN (g++ --version | head -n 1; /opt/cuda/bin/nvcc --version | tail -n 2) > build.log  && make obj/ >> 
+build.log 2>&1  && make GPU_ARCH=compute_86 GPU_CODE=sm_86 >> build.log 2>&1; code=$?; cat build.log; exit $code
+#10 4.163 g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+#10 4.163 Cuda compilation tools, release 12.8, V12.8.93
+#10 4.163 Build cuda_12.8.r12.8/compiler.35583870_0
+#10 4.163      DIR       obj/
+#10 4.163 src/main.cpp: In function 'uint64_t host::echo(char*)':
+#10 4.163 src/main.cpp:132:10: warning: ignoring return value of '__ssize_t getline(char**, size_t*, FILE*)' declared 
+with attribute 'warn_unused_result' [-Wunused-result]
+#10 4.163   132 |   getline(&line, &len, in);
+#10 4.163       |   ~~~~~~~^~~~~~~~~~~~~~~~~
+#10 4.163      CXX       obj/main.o
+#10 4.163      CXX       obj/host.o
+#10 4.163 src/CUDASieve/cudasieve.cpp: In member function 'char* CudaSieve::getCurrentDeviceName()':
+#10 4.163 src/CUDASieve/cudasieve.cpp:94:15: warning: address of local variable 'prop' returned [-Wreturn-local-addr]
+#10 4.163    94 |   return prop.name;
+#10 4.163       |          ~~~~~^~~~
+#10 4.163 src/CUDASieve/cudasieve.cpp:92:18: note: declared here
+#10 4.163    92 |   cudaDeviceProp prop;
+#10 4.163       |                  ^~~~
+#10 4.163      CXX       obj/cudasieve.o
+#10 4.163 ./include/CUDASieve/global.cuh(35): warning #20281-D: in whole program compilation mode ("-rdc=false"), a 
+__global__ function template instantiation or specialization ("device::makePrimeList_PLout<unsigned long> ") will be 
+required to have a definition in the current translation unit, when "-static-global-template-stub" will be set to 
+"true" by default in the future. To resolve this issue, either use "-rdc=true", or explicitly set 
+"-static-global-template-stub=false" (but see nvcc documentation about downsides of turning it off)
+#10 4.163 
+#10 4.163 Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+#10 4.163 
+#10 4.163 ./include/CUDASieve/global.cuh(35): warning #20281-D: in whole program compilation mode ("-rdc=false"), a 
+__global__ function template instantiation or specialization ("device::makePrimeList_PLout<unsigned int> ") will be 
+required to have a definition in the current translation unit, when "-static-global-template-stub" will be set to 
+"true" by default in the future. To resolve this issue, either use "-rdc=true", or explicitly set 
+"-static-global-template-stub=false" (but see nvcc documentation about downsides of turning it off)
+#10 4.163 
+#10 4.163      CUDA      obj/launch.o
+#10 4.163      CUDA      obj/global.o
+#10 4.163 ./include/CUDASieve/global.cuh(35): warning #20281-D: in whole program compilation mode ("-rdc=false"), a 
+__global__ function template instantiation or specialization ("device::makePrimeList_PLout<unsigned int> ") will be 
+required to have a definition in the current translation unit, when "-static-global-template-stub" will be set to 
+"true" by default in the future. To resolve this issue, either use "-rdc=true", or explicitly set 
+"-static-global-template-stub=false" (but see nvcc documentation about downsides of turning it off)
+#10 4.163 
+#10 4.163 Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+#10 4.163 
+#10 4.163      CUDA      obj/primelist.o
+#10 4.163      CUDALS    libcudasieve.a
+#10 4.163      CUDA      cudasieve
+#10 4.163 
+#10 4.163     CUDASieve has been compiled. 'cudasieve --help' gives a list of options.
+#10 4.163     cstest runs correctness tests.  'make test' to compile
+#10 4.163     Note: cstest depends on boost, openMP, and primesieve libraries
+#10 4.163     'make samples' compiles the one sample.  Currently accepting
+#10 4.163     ideas for more samples.  Have fun!
+#10 4.163 
+#10 DONE 4.2s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 9.0s done
+#11 exporting manifest sha256:5f2c88bbf4ea87723a35acca420992cfb6332651c275944c86e46a974e03a283 0.0s done
+#11 exporting config sha256:d5faaf93c1646b2e86d587dd15e2362f94c8d7d8c4d00bba01f86a8324a3ade2 0.0s done
+#11 exporting attestation manifest sha256:9d573f5ca6999a9d3d3de8ea602ea3fc968b767d1caa8970e2fa2b0c2922a4b3 0.0s done
+#11 exporting manifest list sha256:c89d650896c1293924584afc8da33473fac794fd62c402f23cd8701294e11d5e 0.0s done
+#11 naming to docker.io/library/cudasieve-bench:53433f4 done
+#11 unpacking to docker.io/library/cudasieve-bench:53433f4
+#11 unpacking to docker.io/library/cudasieve-bench:53433f4 2.4s done
+#11 DONE 11.5s

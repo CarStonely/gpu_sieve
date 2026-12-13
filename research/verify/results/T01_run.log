@@ -1,0 +1,15 @@
+N=10: 3 runs done, mismatches so far 0
+N=100: 3 runs done, mismatches so far 0
+N=1000: 3 runs done, mismatches so far 0
+N=10000: 3 runs done, mismatches so far 0
+N=100000: 3 runs done, mismatches so far 0
+N=1000000: 3 runs done, mismatches so far 0
+N=10000000: 3 runs done, mismatches so far 0
+N=100000000: 3 runs done, mismatches so far 0
+N=1000000000: 3 runs done, mismatches so far 0
+N=10000000000: 3 runs done, mismatches so far 0
+N=100000000000: 3 runs done, mismatches so far 0
+N=1000000000000: 5 runs done, mismatches so far 0
+N=10000000000000: 5 runs done, mismatches so far 0
+N=100000000000000: 3 runs done, mismatches so far 0
+T01_known_counts: revision f9a26ec131d33507, 60 comparisons, 0 mismatches, 724 s. Up to 10^14.

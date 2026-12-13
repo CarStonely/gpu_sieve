@@ -1,0 +1,5 @@
+2026-12-07 13:16:07 NC_negative_controls: revision 9668b7acd637c69a, 8 comparisons, 1 mismatches, 58 s.
+    MISMATCH N=div config=default expected=detected actual=NOT DETECTED ref=device divide wrong reciprocal: 0 mismatches reported
+2026-12-07 13:17:27 NC_negative_controls: revision 9668b7acd637c69a, 8 comparisons, 0 mismatches, 58 s.
+2026-12-07 13:51:29 NC_negative_controls: revision 76067142da67bc0b, 8 comparisons, 0 mismatches, 59 s.
+2026-12-08 00:35:53 NC_negative_controls: revision f9a26ec131d33507, 8 comparisons, 0 mismatches, 59 s.

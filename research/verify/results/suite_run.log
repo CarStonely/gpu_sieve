@@ -1,0 +1,14 @@
+T04 exit 0 after 79 s: T04_boundaries: revision f9a26ec131d33507, 1399 comparisons, 0 mismatches, 75 s.
+T08 exit 0 after 50 s: T08_components: revision f9a26ec131d33507, 10 comparisons, 0 mismatches, 47 s. Sections ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7'].
+T09 exit 0 after 43 s: T09_input_bounds: revision f9a26ec131d33507, 4146 comparisons, 0 mismatches, 41 s.
+T17 exit 0 after 60 s: T17_lifecycle: revision f9a26ec131d33507, 14 comparisons, 0 mismatches, 57 s.
+NC exit 0 after 62 s: NC_negative_controls: revision f9a26ec131d33507, 8 comparisons, 0 mismatches, 59 s.
+T05 exit 0 after 673 s: T05_bitmap_oracle: revision f9a26ec131d33507, 49797 comparisons, 0 mismatches, 670 s. Stages ['exhaustive', 'paths', 'large']. Chunks compared 49733, bits compared 9732355068, false positives 0, false
+T05b exit 0 after 93 s: T05b_window: revision f9a26ec131d33507, 91 comparisons, 0 mismatches, 90 s. Bitmap chunks 67, bits 51074367, false positives 0, false negatives 0.
+T03 exit 0 after 734 s: T03_randomized: revision f9a26ec131d33507, 1348 comparisons, 0 mismatches, 730 s. Seed 20261207.
+T06 exit 0 after 467 s: T06_config_invariance: revision f9a26ec131d33507, 9208 comparisons, 0 mismatches, 464 s. 15 chunk/thread shapes x 22 settings.
+T02 exit 0 after 835 s: T02_small_prefixes: revision f9a26ec131d33507, 50022 comparisons, 0 mismatches, 832 s. Step test failures: 0.
+T01 exit 0 after 724 s: T01_known_counts: revision f9a26ec131d33507, 60 comparisons, 0 mismatches, 724 s. Up to 10^14.
+T10 exit 0 after 197 s: T10_determinism: revision f9a26ec131d33507, 72 comparisons, 0 mismatches, 195 s. Parts ['a', 'b', 'c', 'd'].
+T16 exit 0 after 228 s: T16_residue_classes: revision f9a26ec131d33507, 87940 comparisons, 0 mismatches, 225 s. Stages: small full control.
+suite finished 01:41:48

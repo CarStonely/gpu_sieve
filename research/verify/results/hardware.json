@@ -1,0 +1,18 @@
+{
+  "gpu (nvidia-smi: name,memory.total,driver_version,vbios_version,temperature.gpu,clocks.gr,clocks.mem,clocks.max.gr,power.draw,power.limit,pstate)": "NVIDIA GeForce RTX 3070 Ti, 8192 MiB, 577.00, 94.04.65.00.9f, 41, 210 MHz, 405 MHz, 2190 MHz, 34.01 W, 310.00 W, P8",
+  "compute_capability": "8.6",
+  "cpu": "11th Gen Intel(R) Core(TM) i9-11900K @ 3.50GHz",
+  "ram_gb": "31.8",
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.14.0",
+  "torch": "2.11.0+cu128",
+  "torch_cuda_runtime": "12.8",
+  "nvrtc": "12.8",
+  "numpy": "2.4.2",
+  "program": "gpu_sieve5.py",
+  "program_sha256": "76067142da67bc0b018a2f9d7594f783dde8b648141883680f0fd2349484db8e",
+  "commands": {
+    "cold": "python gpu_sieve5.py <N>   (fresh process per run, timed from outside and by the program)",
+    "warm and event": "python research/verify/benchmarks/bench_release.py <N> <runs> warm,event"
+  }
+}

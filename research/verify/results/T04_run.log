@@ -1,0 +1,4 @@
+default: 482 comparisons so far, 0 mismatches
+batch=7,large=5000,groups=3: 936 comparisons so far, 0 mismatches
+seg_words=3072,threads=256,large=700,walk=0: 1390 comparisons so far, 0 mismatches
+T04_boundaries: revision f9a26ec131d33507, 1399 comparisons, 0 mismatches, 75 s.

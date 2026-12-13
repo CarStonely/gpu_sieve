@@ -1,0 +1,10 @@
+raw_results.csv.xz holds one row for every comparison the tests logged, for all revisions.
+
+Unpacked: 52,342,617 bytes, 342,503 rows after the header line.
+SHA-256 of the unpacked file: f3350ed5c8b962e26f4356b665b621808bf15ee747901d05d04dbb18ca1f241b
+
+To unpack it:   python -c "import lzma, shutil; shutil.copyfileobj(lzma.open('raw_results.csv.xz'), open('raw_results_unpacked.csv', 'wb'))"
+(xz -dk and 7-Zip also open it.) To read it without unpacking, see raw_rows() in tools/vlib.py.
+
+Tests that are run again append their rows to a new file, raw_results.csv, next to the archive.
+tools/make_summary.py reads both.

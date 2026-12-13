@@ -1,0 +1,5 @@
+band up to 1e+07 done: 1100 comparisons, 0 mismatches
+band up to 1e+10 done: 1300 comparisons, 0 mismatches
+band up to 1e+12 done: 1340 comparisons, 0 mismatches
+band up to 1e+14 done: 1348 comparisons, 0 mismatches
+T03_randomized: revision 9668b7acd637c69a, 1348 comparisons, 0 mismatches, 1833 s. Seed 20261207.

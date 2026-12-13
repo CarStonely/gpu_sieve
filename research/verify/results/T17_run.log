@@ -1,0 +1,18 @@
+L2: 80 failing constructions, GPU memory +0.0 MB, process memory -112.0 MB
+cycle 10: GPU memory in use 1124 MB, process 1656 MB
+cycle 20: GPU memory in use 1124 MB, process 1656 MB
+cycle 30: GPU memory in use 1124 MB, process 1656 MB
+cycle 40: GPU memory in use 1124 MB, process 1656 MB
+cycle 50: GPU memory in use 1124 MB, process 1656 MB
+cycle 60: GPU memory in use 1124 MB, process 1656 MB
+cycle 70: GPU memory in use 1124 MB, process 1657 MB
+cycle 80: GPU memory in use 1124 MB, process 1657 MB
+cycle 90: GPU memory in use 1124 MB, process 1656 MB
+cycle 100: GPU memory in use 1124 MB, process 1657 MB
+cycle 110: GPU memory in use 1124 MB, process 1658 MB
+cycle 120: GPU memory in use 1124 MB, process 1657 MB
+cycle 130: GPU memory in use 1124 MB, process 1657 MB
+cycle 140: GPU memory in use 1124 MB, process 1657 MB
+cycle 150: GPU memory in use 1124 MB, process 1657 MB
+L3: over cycles 20..150: GPU memory +0.0 MB (+0.0 KB per cycle), process memory +1.1 MB (+8.4 KB per cycle)
+T17_lifecycle: revision f9a26ec131d33507, 14 comparisons, 0 mismatches, 57 s.

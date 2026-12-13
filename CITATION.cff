@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "gpu_sieve5: exact prime counting up to 10^15 on one consumer GPU with a segmented bucket sieve"
+abstract: "A segmented sieve of Eratosthenes that runs on an NVIDIA GPU and returns the exact number of primes below N for N up to 10^15, with its verification package."
+authors:
+  - name: "CarStonely"
+version: "1.0.0"
+repository-code: "https://github.com/CarStonely/gpu_sieve"
+license: MIT
+keywords:
+  - prime numbers
+  - sieve of Eratosthenes
+  - prime counting
+  - CUDA
+  - GPU

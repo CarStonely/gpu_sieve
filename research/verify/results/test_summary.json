@@ -1,0 +1,819 @@
+{
+  "program": "gpu_sieve5.py",
+  "release_revision": "f9a26ec131d33507",
+  "generated": "2026-12-13 12:35:08",
+  "contract": "count_primes(gpu, N) = number of primes p with p < N, for 0 <= N <= 10^15",
+  "tests": {
+    "NC_negative_controls": {
+      "title": "Negative controls: deliberately broken kernels must be caught",
+      "comparisons": 8,
+      "mismatches": 0,
+      "seconds": 59,
+      "runs": [
+        {
+          "when": "2026-12-08 00:35:53",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 8,
+          "mismatches": 0,
+          "seconds": 59,
+          "note": ""
+        }
+      ],
+      "status": "pass"
+    },
+    "T01_known_counts": {
+      "title": "T01 known values of pi(10^k), fresh processes",
+      "comparisons": 60,
+      "mismatches": 0,
+      "seconds": 724,
+      "runs": [
+        {
+          "when": "2026-12-08 01:34:42",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 60,
+          "mismatches": 0,
+          "seconds": 724,
+          "note": "Up to 10^14."
+        }
+      ],
+      "status": "pass"
+    },
+    "T02_small_prefixes": {
+      "title": "T02 every bound 0..20,000 (and 0..10,000 for three other chunk sizes)",
+      "comparisons": 50022,
+      "mismatches": 0,
+      "seconds": 832,
+      "runs": [
+        {
+          "when": "2026-12-08 01:22:37",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 50022,
+          "mismatches": 0,
+          "seconds": 832,
+          "note": "Step test failures: 0."
+        }
+      ],
+      "status": "pass"
+    },
+    "T03_randomized": {
+      "title": "T03 seeded random bounds against independent references",
+      "comparisons": 1348,
+      "mismatches": 0,
+      "seconds": 730,
+      "runs": [
+        {
+          "when": "2026-12-08 01:00:55",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 1348,
+          "mismatches": 0,
+          "seconds": 730,
+          "note": "Seed 20261207."
+        }
+      ],
+      "status": "pass"
+    },
+    "T04_boundaries": {
+      "title": "T04 bounds around every structural boundary",
+      "comparisons": 1399,
+      "mismatches": 0,
+      "seconds": 75,
+      "runs": [
+        {
+          "when": "2026-12-08 00:32:17",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 1399,
+          "mismatches": 0,
+          "seconds": 75,
+          "note": ""
+        }
+      ],
+      "status": "pass"
+    },
+    "T05_bitmap_oracle": {
+      "title": "T05 bit-for-bit comparison of the GPU bitmap with a CPU sieve",
+      "comparisons": 49797,
+      "mismatches": 0,
+      "seconds": 670,
+      "runs": [
+        {
+          "when": "2026-12-08 00:47:07",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 49797,
+          "mismatches": 0,
+          "seconds": 670,
+          "note": "Stages ['exhaustive', 'paths', 'large']. Chunks compared 49733, bits compared 9732355068, false positives 0, false negatives 0, special-bit failures 0, chunks never copied 0."
+        }
+      ],
+      "status": "pass"
+    },
+    "T05b_window": {
+      "title": "T05 (high range) windowed bitmap and count checks from 10^14 to 10^15",
+      "comparisons": 91,
+      "mismatches": 0,
+      "seconds": 90,
+      "runs": [
+        {
+          "when": "2026-12-08 00:48:41",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 91,
+          "mismatches": 0,
+          "seconds": 90,
+          "note": "Bitmap chunks 67, bits 51074367, false positives 0, false negatives 0."
+        }
+      ],
+      "status": "pass"
+    },
+    "T06_config_invariance": {
+      "title": "T06 same answer for every legal chunk size, thread count and setting",
+      "comparisons": 9208,
+      "mismatches": 0,
+      "seconds": 464,
+      "runs": [
+        {
+          "when": "2026-12-08 01:08:42",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 9208,
+          "mismatches": 0,
+          "seconds": 464,
+          "note": "15 chunk/thread shapes x 22 settings."
+        }
+      ],
+      "status": "pass"
+    },
+    "T07_calibration": {
+      "title": "T07 sanitizer, sizing run (one workload, four tools)",
+      "comparisons": 4,
+      "mismatches": 0,
+      "seconds": 25,
+      "runs": [
+        {
+          "when": "2026-12-08 01:43:16",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 4,
+          "mismatches": 0,
+          "seconds": 25,
+          "note": "1 workloads x 4 tools."
+        }
+      ],
+      "status": "pass"
+    },
+    "T07_sanitizer": {
+      "title": "T07 compute-sanitizer: memcheck, racecheck, initcheck, synccheck",
+      "comparisons": 43,
+      "mismatches": 0,
+      "seconds": 564,
+      "runs": [
+        {
+          "when": "2026-12-08 01:52:40",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 43,
+          "mismatches": 0,
+          "seconds": 564,
+          "note": "11 workloads x 4 tools."
+        }
+      ],
+      "status": "pass"
+    },
+    "T08_components": {
+      "title": "T08 component tests (wheel, division, patterns, start positions, loop bounds, dispatch, buckets)",
+      "comparisons": 10,
+      "mismatches": 0,
+      "seconds": 47,
+      "runs": [
+        {
+          "when": "2026-12-08 00:33:08",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 10,
+          "mismatches": 0,
+          "seconds": 47,
+          "note": "Sections ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7']."
+        }
+      ],
+      "status": "pass"
+    },
+    "T09_input_bounds": {
+      "title": "T09 exact parsing, refusals, supported range",
+      "comparisons": 4146,
+      "mismatches": 0,
+      "seconds": 41,
+      "runs": [
+        {
+          "when": "2026-12-08 00:33:51",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 4146,
+          "mismatches": 0,
+          "seconds": 41,
+          "note": ""
+        }
+      ],
+      "status": "pass"
+    },
+    "T10_determinism": {
+      "title": "T10 identical results and bitmaps from run to run",
+      "comparisons": 72,
+      "mismatches": 0,
+      "seconds": 195,
+      "runs": [
+        {
+          "when": "2026-12-08 01:37:59",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 72,
+          "mismatches": 0,
+          "seconds": 195,
+          "note": "Parts ['a', 'b', 'c', 'd']."
+        }
+      ],
+      "status": "pass"
+    },
+    "T11_soak": {
+      "title": "T11 soak run with resource monitoring",
+      "comparisons": 10591,
+      "mismatches": 0,
+      "seconds": 2700,
+      "runs": [
+        {
+          "when": "2026-12-08 02:37:43",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 10591,
+          "mismatches": 0,
+          "seconds": 2700,
+          "note": "10184 iterations in 45 min. Process working set (median MB): first quarter 644, last quarter 645, peak 645. Committed: first 4042, last 4042. PyTorch reserved: peak 2376 MB, at end 2376 MB. GPU memory in use: first quarter 4754, last quarter 4395 MB. Temperature max 57 C. Invalid inputs wrongly accepted: 0."
+        }
+      ],
+      "status": "pass"
+    },
+    "T16_residue_classes": {
+      "title": "T16 primes per residue class modulo 120 against an independent CPU sieve",
+      "comparisons": 87940,
+      "mismatches": 0,
+      "seconds": 225,
+      "runs": [
+        {
+          "when": "2026-12-08 01:41:48",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 87940,
+          "mismatches": 0,
+          "seconds": 225,
+          "note": "Stages: small full control."
+        }
+      ],
+      "status": "pass"
+    },
+    "T17_lifecycle": {
+      "title": "T17 creating and releasing the compiled kernels repeatedly, including error paths",
+      "comparisons": 28,
+      "mismatches": 0,
+      "seconds": 118,
+      "runs": [
+        {
+          "when": "2026-12-08 00:28:26",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 14,
+          "mismatches": 0,
+          "seconds": 61,
+          "note": ""
+        },
+        {
+          "when": "2026-12-08 00:34:52",
+          "revision": "f9a26ec131d33507",
+          "comparisons": 14,
+          "mismatches": 0,
+          "seconds": 57,
+          "note": ""
+        }
+      ],
+      "status": "pass"
+    }
+  },
+  "runs_on_earlier_revisions": {
+    "NC_negative_controls": {
+      "title": "Negative controls: deliberately broken kernels must be caught",
+      "comparisons": 24,
+      "mismatches": 1,
+      "seconds": 175,
+      "runs": [
+        {
+          "when": "2026-12-07 13:16:07",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 8,
+          "mismatches": 1,
+          "seconds": 58,
+          "note": ""
+        },
+        {
+          "when": "2026-12-07 13:17:27",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 8,
+          "mismatches": 0,
+          "seconds": 58,
+          "note": ""
+        },
+        {
+          "when": "2026-12-07 13:51:29",
+          "revision": "76067142da67bc0b",
+          "comparisons": 8,
+          "mismatches": 0,
+          "seconds": 59,
+          "note": ""
+        }
+      ]
+    },
+    "T01_known_counts": {
+      "title": "T01 known values of pi(10^k), fresh processes",
+      "comparisons": 60,
+      "mismatches": 0,
+      "seconds": 646,
+      "runs": [
+        {
+          "when": "2026-12-07 14:48:54",
+          "revision": "76067142da67bc0b",
+          "comparisons": 60,
+          "mismatches": 0,
+          "seconds": 646,
+          "note": "Up to 10^14."
+        }
+      ]
+    },
+    "T02_small_prefixes": {
+      "title": "T02 every bound 0..20,000 (and 0..10,000 for three other chunk sizes)",
+      "comparisons": 100044,
+      "mismatches": 0,
+      "seconds": 4024,
+      "runs": [
+        {
+          "when": "2026-12-07 13:56:16",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 50022,
+          "mismatches": 0,
+          "seconds": 3288,
+          "note": "Step test failures: 0."
+        },
+        {
+          "when": "2026-12-07 14:38:08",
+          "revision": "76067142da67bc0b",
+          "comparisons": 50022,
+          "mismatches": 0,
+          "seconds": 736,
+          "note": "Step test failures: 0."
+        }
+      ]
+    },
+    "T03_randomized": {
+      "title": "T03 seeded random bounds against independent references",
+      "comparisons": 2696,
+      "mismatches": 0,
+      "seconds": 2682,
+      "runs": [
+        {
+          "when": "2026-12-07 13:35:44",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 1348,
+          "mismatches": 0,
+          "seconds": 1833,
+          "note": "Seed 20261207."
+        },
+        {
+          "when": "2026-12-07 14:18:37",
+          "revision": "76067142da67bc0b",
+          "comparisons": 1348,
+          "mismatches": 0,
+          "seconds": 849,
+          "note": "Seed 20261207."
+        }
+      ]
+    },
+    "T04_boundaries": {
+      "title": "T04 bounds around every structural boundary",
+      "comparisons": 2798,
+      "mismatches": 0,
+      "seconds": 372,
+      "runs": [
+        {
+          "when": "2026-12-07 13:05:07",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 1399,
+          "mismatches": 0,
+          "seconds": 185,
+          "note": ""
+        },
+        {
+          "when": "2026-12-07 13:49:26",
+          "revision": "76067142da67bc0b",
+          "comparisons": 1399,
+          "mismatches": 0,
+          "seconds": 187,
+          "note": ""
+        }
+      ]
+    },
+    "T05_bitmap_oracle": {
+      "title": "T05 bit-for-bit comparison of the GPU bitmap with a CPU sieve",
+      "comparisons": 99606,
+      "mismatches": 0,
+      "seconds": 1795,
+      "runs": [
+        {
+          "when": "2026-12-07 13:05:26",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 12,
+          "mismatches": 0,
+          "seconds": 1,
+          "note": "Stages ['smoke']. Chunks compared 11, bits compared 7999989, false positives 0, false negatives 0, special-bit failures 0, chunks never copied 0."
+        },
+        {
+          "when": "2026-12-07 13:24:29",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 49797,
+          "mismatches": 0,
+          "seconds": 1121,
+          "note": "Stages ['exhaustive', 'paths', 'large']. Chunks compared 49733, bits compared 9732355068, false positives 0, false negatives 0, special-bit failures 0, chunks never copied 0."
+        },
+        {
+          "when": "2026-12-07 14:02:45",
+          "revision": "76067142da67bc0b",
+          "comparisons": 49797,
+          "mismatches": 0,
+          "seconds": 673,
+          "note": "Stages ['exhaustive', 'paths', 'large']. Chunks compared 49733, bits compared 9732355068, false positives 0, false negatives 0, special-bit failures 0, chunks never copied 0."
+        }
+      ]
+    },
+    "T05b_window": {
+      "title": "T05 (high range) windowed bitmap and count checks from 10^14 to 10^15",
+      "comparisons": 182,
+      "mismatches": 0,
+      "seconds": 203,
+      "runs": [
+        {
+          "when": "2026-12-07 13:20:45",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 12,
+          "mismatches": 0,
+          "seconds": 9,
+          "note": "Bitmap chunks 0, bits 0, false positives 0, false negatives 0."
+        },
+        {
+          "when": "2026-12-07 13:22:34",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 79,
+          "mismatches": 0,
+          "seconds": 98,
+          "note": "Bitmap chunks 67, bits 51074367, false positives 0, false negatives 0."
+        },
+        {
+          "when": "2026-12-07 14:04:24",
+          "revision": "76067142da67bc0b",
+          "comparisons": 91,
+          "mismatches": 0,
+          "seconds": 96,
+          "note": "Bitmap chunks 67, bits 51074367, false positives 0, false negatives 0."
+        }
+      ]
+    },
+    "T06_config_invariance": {
+      "title": "T06 same answer for every legal chunk size, thread count and setting",
+      "comparisons": 18416,
+      "mismatches": 0,
+      "seconds": 1884,
+      "runs": [
+        {
+          "when": "2026-12-07 13:42:40",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 9208,
+          "mismatches": 0,
+          "seconds": 1454,
+          "note": "15 chunk/thread shapes x 22 settings."
+        },
+        {
+          "when": "2026-12-07 14:25:49",
+          "revision": "76067142da67bc0b",
+          "comparisons": 9208,
+          "mismatches": 0,
+          "seconds": 430,
+          "note": "15 chunk/thread shapes x 22 settings."
+        }
+      ]
+    },
+    "T07_calibration": {
+      "title": "T07 sanitizer, sizing run (one workload, four tools)",
+      "comparisons": 4,
+      "mismatches": 0,
+      "seconds": 26,
+      "runs": [
+        {
+          "when": "2026-12-07 13:58:40",
+          "revision": "76067142da67bc0b",
+          "comparisons": 4,
+          "mismatches": 0,
+          "seconds": 26,
+          "note": "1 workloads x 4 tools."
+        }
+      ]
+    },
+    "T07_sanitizer": {
+      "title": "T07 compute-sanitizer: memcheck, racecheck, initcheck, synccheck",
+      "comparisons": 43,
+      "mismatches": 0,
+      "seconds": 833,
+      "runs": [
+        {
+          "when": "2026-12-07 14:12:41",
+          "revision": "76067142da67bc0b",
+          "comparisons": 43,
+          "mismatches": 0,
+          "seconds": 833,
+          "note": "11 workloads x 4 tools."
+        }
+      ]
+    },
+    "T08_components": {
+      "title": "T08 component tests (wheel, division, patterns, start positions, loop bounds, dispatch, buckets)",
+      "comparisons": 20,
+      "mismatches": 0,
+      "seconds": 129,
+      "runs": [
+        {
+          "when": "2026-12-07 13:12:23",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 4,
+          "mismatches": 0,
+          "seconds": 12,
+          "note": "Sections ['C1', 'C3', 'C5', 'C6']."
+        },
+        {
+          "when": "2026-12-07 13:13:16",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 2,
+          "mismatches": 0,
+          "seconds": 39,
+          "note": "Sections ['C2', 'C4']."
+        },
+        {
+          "when": "2026-12-07 13:13:49",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 4,
+          "mismatches": 0,
+          "seconds": 20,
+          "note": "Sections ['C7']."
+        },
+        {
+          "when": "2026-12-07 13:50:27",
+          "revision": "76067142da67bc0b",
+          "comparisons": 10,
+          "mismatches": 0,
+          "seconds": 58,
+          "note": "Sections ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7']."
+        }
+      ]
+    },
+    "T09_input_bounds": {
+      "title": "T09 exact parsing, refusals, supported range",
+      "comparisons": 8241,
+      "mismatches": 0,
+      "seconds": 83,
+      "runs": [
+        {
+          "when": "2026-12-07 13:22:17",
+          "revision": "9668b7acd637c69a",
+          "comparisons": 4111,
+          "mismatches": 0,
+          "seconds": 39,
+          "note": ""
+        },
+        {
+          "when": "2026-12-07 13:45:46",
+          "revision": "76067142da67bc0b",
+          "comparisons": 4130,
+          "mismatches": 0,
+          "seconds": 44,
+          "note": ""
+        }
+      ]
+    },
+    "T10_determinism": {
+      "title": "T10 identical results and bitmaps from run to run",
+      "comparisons": 72,
+      "mismatches": 0,
+      "seconds": 173,
+      "runs": [
+        {
+          "when": "2026-12-07 14:51:50",
+          "revision": "76067142da67bc0b",
+          "comparisons": 72,
+          "mismatches": 0,
+          "seconds": 173,
+          "note": "Parts ['a', 'b', 'c', 'd']."
+        }
+      ]
+    },
+    "T11_soak": {
+      "title": "T11 soak run with resource monitoring",
+      "comparisons": 11492,
+      "mismatches": 0,
+      "seconds": 2703,
+      "runs": [
+        {
+          "when": "2026-12-07 16:21:02",
+          "revision": "76067142da67bc0b",
+          "comparisons": 11492,
+          "mismatches": 0,
+          "seconds": 2703,
+          "note": "11050 iterations in 45 min. Process working set (median MB): first quarter 646, last quarter 647, peak 647. Committed: first 4048, last 4048. PyTorch reserved: peak 2376 MB, at end 2376 MB. GPU memory in use: first quarter 3294, last quarter 3292 MB. Temperature max 58 C. Invalid inputs wrongly accepted: 0."
+        }
+      ]
+    },
+    "T16_residue_classes": {
+      "title": "T16 primes per residue class modulo 120 against an independent CPU sieve",
+      "comparisons": 87961,
+      "mismatches": 0,
+      "seconds": 1191,
+      "runs": [
+        {
+          "when": "2026-12-07 22:11:17",
+          "revision": "76067142da67bc0b",
+          "comparisons": 87450,
+          "mismatches": 0,
+          "seconds": 871,
+          "note": "Stages: small control."
+        },
+        {
+          "when": "2026-12-07 23:07:28",
+          "revision": "76067142da67bc0b",
+          "comparisons": 511,
+          "mismatches": 0,
+          "seconds": 320,
+          "note": "Stages: full published."
+        }
+      ]
+    }
+  },
+  "raw_results": {
+    "file": "results/raw_results.csv.xz (and results/raw_results.csv for later runs)",
+    "damaged_rows": 0,
+    "rows_and_failed_rows_by_revision": {
+      "9668b7acd637c69a": {
+        "T04_boundaries": {
+          "rows": 1399,
+          "failed": 0
+        },
+        "T05_bitmap_oracle": {
+          "rows": 49809,
+          "failed": 0
+        },
+        "T03_randomized": {
+          "rows": 1348,
+          "failed": 0
+        },
+        "T08_components": {
+          "rows": 10,
+          "failed": 0
+        },
+        "NC_negative_controls": {
+          "rows": 16,
+          "failed": 1
+        },
+        "T05b_window": {
+          "rows": 91,
+          "failed": 0
+        },
+        "T09_input_bounds": {
+          "rows": 81,
+          "failed": 0
+        },
+        "T06_config_invariance": {
+          "rows": 9208,
+          "failed": 0
+        },
+        "T02_small_prefixes": {
+          "rows": 50022,
+          "failed": 0
+        }
+      },
+      "76067142da67bc0b": {
+        "T09_input_bounds": {
+          "rows": 100,
+          "failed": 0
+        },
+        "T04_boundaries": {
+          "rows": 1399,
+          "failed": 0
+        },
+        "T08_components": {
+          "rows": 10,
+          "failed": 0
+        },
+        "NC_negative_controls": {
+          "rows": 8,
+          "failed": 0
+        },
+        "T05_bitmap_oracle": {
+          "rows": 49797,
+          "failed": 0
+        },
+        "T07_calibration": {
+          "rows": 4,
+          "failed": 0
+        },
+        "T05b_window": {
+          "rows": 91,
+          "failed": 0
+        },
+        "T03_randomized": {
+          "rows": 1348,
+          "failed": 0
+        },
+        "T07_sanitizer": {
+          "rows": 43,
+          "failed": 0
+        },
+        "T06_config_invariance": {
+          "rows": 9208,
+          "failed": 0
+        },
+        "T02_small_prefixes": {
+          "rows": 50022,
+          "failed": 0
+        },
+        "T01_known_counts": {
+          "rows": 60,
+          "failed": 0
+        },
+        "T10_determinism": {
+          "rows": 72,
+          "failed": 0
+        },
+        "T16_residue_classes": {
+          "rows": 3085,
+          "failed": 0
+        }
+      },
+      "f9a26ec131d33507": {
+        "T17_lifecycle": {
+          "rows": 28,
+          "failed": 0
+        },
+        "T04_boundaries": {
+          "rows": 1399,
+          "failed": 0
+        },
+        "T08_components": {
+          "rows": 10,
+          "failed": 0
+        },
+        "T09_input_bounds": {
+          "rows": 116,
+          "failed": 0
+        },
+        "NC_negative_controls": {
+          "rows": 8,
+          "failed": 0
+        },
+        "T05_bitmap_oracle": {
+          "rows": 49797,
+          "failed": 0
+        },
+        "T05b_window": {
+          "rows": 91,
+          "failed": 0
+        },
+        "T03_randomized": {
+          "rows": 1348,
+          "failed": 0
+        },
+        "T06_config_invariance": {
+          "rows": 9208,
+          "failed": 0
+        },
+        "T02_small_prefixes": {
+          "rows": 50022,
+          "failed": 0
+        },
+        "T01_known_counts": {
+          "rows": 60,
+          "failed": 0
+        },
+        "T10_determinism": {
+          "rows": 72,
+          "failed": 0
+        },
+        "T16_residue_classes": {
+          "rows": 3066,
+          "failed": 0
+        },
+        "T07_calibration": {
+          "rows": 4,
+          "failed": 0
+        },
+        "T07_sanitizer": {
+          "rows": 43,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "other_result_files": [
+    "results/benchmark_summary.md",
+    "results/competitors.md",
+    "results/hardware.json"
+  ]
+}

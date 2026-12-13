@@ -1,0 +1,13 @@
+primesieve 12.18 N=10000000000000 run 0: wall 210.197 s, reported 210.180 s, count ok
+primesieve 12.18 N=10000000000000 run 1: wall 209.383 s, reported 209.364 s, count ok
+primesieve 12.18 N=10000000000000 run 2: wall 211.127 s, reported 211.108 s, count ok
+primecount 9.1 N=10000000000000 run 0: wall 0.281 s, reported 0.008 s, count ok
+primecount 9.1 N=10000000000000 run 1: wall 0.033 s, reported 0.008 s, count ok
+primecount 9.1 N=10000000000000 run 2: wall 0.034 s, reported 0.008 s, count ok
+primecount 9.1 N=10000000000000 run 3: wall 0.033 s, reported 0.008 s, count ok
+primecount 9.1 N=10000000000000 run 4: wall 0.032 s, reported 0.007 s, count ok
+primecount 9.1 N=10000000000000 run 5: wall 0.031 s, reported 0.007 s, count ok
+primecount 9.1 N=10000000000000 run 6: wall 0.031 s, reported 0.008 s, count ok
+primecount 9.1 N=10000000000000 run 7: wall 0.032 s, reported 0.008 s, count ok
+primecount 9.1 N=10000000000000 run 8: wall 0.032 s, reported 0.008 s, count ok
+primecount 9.1 N=10000000000000 run 9: wall 0.032 s, reported 0.008 s, count ok

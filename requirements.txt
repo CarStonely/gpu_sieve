@@ -1,0 +1,7 @@
+# Versions the release was tested with (Python 3.14.0, Windows 10).
+# PyTorch must be the CUDA 12.8 build; install it from PyTorch's own index:
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+numpy==2.4.2
+# Needed by the test scripts only:
+sympy==1.14.0

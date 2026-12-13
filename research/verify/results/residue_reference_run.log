@@ -1,0 +1,7 @@
+N=10000000000: 30.9 s on 12 processes, stored in results\residue_reference.json
+N=10000000000 exit 0 total 455052511
+N=100000000000: 357.7 s on 12 processes, stored in results\residue_reference.json
+N=100000000000 exit 0 total 4118054813
+N=1000000000000: 3701.9 s on 12 processes, stored in results\residue_reference.json
+N=1000000000000 exit 0 total 37607912018
+finished 23:01:53

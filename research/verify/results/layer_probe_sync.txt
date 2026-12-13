@@ -1,0 +1,5 @@
+GPU before: NVIDIA GeForce RTX 3070 Ti, 577.00, 40, 21.24 W, 210 MHz, 0 %, 1602 MiB
+windows   single: median    26.62 microseconds per round (min 26.59, max 26.75, 3 x 20000 rounds, counter correct)
+windows   round : median    53.12 microseconds per round (min 52.99, max 54.74, 3 x 20000 rounds, counter correct)
+container single: median    30.45 microseconds per round (min 30.45, max 31.44, 3 x 20000 rounds, counter correct)
+container round : median    62.71 microseconds per round (min 62.32, max 85.36, 3 x 20000 rounds, counter correct)

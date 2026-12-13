@@ -1,0 +1,8 @@
+command: --tool racecheck --error-exitcode 1 python gpu_sieve5.py 100000000 --t1 1000000000 --batch 4
+revision: f9a26ec131d33507
+exit code: 0
+wall seconds: 9.6
+
+========= COMPUTE-SANITIZER
+GPUv5   N=100000000 primes=5761455 time=3.705s  (chunk=95KB threads=1024 max batch=4 groups=4 t1=1000000000 t2=600 walk=20000, compile 2.33s)
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

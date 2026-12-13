@@ -1,0 +1,8 @@
+command: --tool synccheck --error-exitcode 1 python gpu_sieve5.py 1000000007 --seg-words 1001 --threads 96 --batch 100
+revision: f9a26ec131d33507
+exit code: 0
+wall seconds: 5.4
+
+========= COMPUTE-SANITIZER
+GPUv5   N=1000000007 primes=50847534 time=0.157s  (chunk=3KB threads=96 max batch=100 groups=4 t1=0 t2=600 walk=20000, compile 2.56s)
+========= ERROR SUMMARY: 0 errors

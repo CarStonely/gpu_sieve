@@ -1,0 +1,46 @@
+round 0 old 0.9636 s
+round 0 new 0.8947 s
+round 1 new 0.9023 s
+round 1 old 0.9192 s
+round 2 old 0.8884 s
+round 2 new 0.8843 s
+round 3 new 0.9084 s
+round 3 old 0.9264 s
+round 4 old 0.9195 s
+round 4 new 0.9020 s
+round 5 new 0.9200 s
+round 5 old 0.9141 s
+round 6 old 0.9635 s
+round 6 new 0.9185 s
+round 7 new 0.9337 s
+round 7 old 0.9223 s
+round 8 old 0.9516 s
+round 8 new 0.9699 s
+round 9 new 0.9367 s
+round 9 old 1.0026 s
+N=1000000000000 count=37607912018 rounds=10
+old (file 1f945753734d5262): min 0.8884  median 0.9243  max 1.0026 s
+new (file 0560938eeaec81bd): min 0.8843  median 0.9134  max 0.9699 s
+median new / median old = 0.9882
+round 0 old 11.7497 s
+round 0 new 11.8009 s
+round 1 new 12.0151 s
+round 1 old 14.6276 s
+round 2 old 13.9493 s
+round 2 new 14.4925 s
+round 3 new 14.4034 s
+round 3 old 12.8081 s
+round 4 old 11.5939 s
+round 4 new 11.9262 s
+N=10000000000000 count=346065536839 rounds=5
+old (file 1f945753734d5262): min 11.5939  median 12.8081  max 14.6276 s
+new (file 0560938eeaec81bd): min 11.8009  median 12.0151  max 14.4925 s
+median new / median old = 0.9381
+round 0 old 171.8097 s
+round 0 new 174.8017 s
+round 1 new 172.6099 s
+round 1 old 174.6605 s
+N=100000000000000 count=3204941750802 rounds=2
+old (file 1f945753734d5262): min 171.8097  median 173.2351  max 174.6605 s
+new (file 0560938eeaec81bd): min 172.6099  median 173.7058  max 174.8017 s
+median new / median old = 1.0027

@@ -1,0 +1,8 @@
+command: --tool memcheck --error-exitcode 1 python gpu_sieve5.py 500000000 --groups 1
+revision: f9a26ec131d33507
+exit code: 0
+wall seconds: 5.4
+
+========= COMPUTE-SANITIZER
+GPUv5   N=500000000 primes=26355867 time=0.039s  (chunk=95KB threads=1024 max batch=1024 groups=1 t1=0 t2=600 walk=20000, compile 2.01s)
+========= ERROR SUMMARY: 0 errors

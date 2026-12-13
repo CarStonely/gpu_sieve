@@ -1,0 +1,5 @@
+memcheck   default_paths          N=2000000000 count=98222287 findings=0 exit=0     5.7 s
+racecheck  default_paths          N=60000000 count=3562115 findings=0 exit=0     8.2 s
+initcheck  default_paths          N=2000000000 count=98222287 findings=0 exit=0     5.4 s
+synccheck  default_paths          N=2000000000 count=98222287 findings=0 exit=0     5.3 s
+T07_calibration: revision f9a26ec131d33507, 4 comparisons, 0 mismatches, 25 s. 1 workloads x 4 tools.

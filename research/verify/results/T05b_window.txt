@@ -1,0 +1,4 @@
+2026-12-07 13:20:45 T05b_window: revision 9668b7acd637c69a, 12 comparisons, 0 mismatches, 9 s. Bitmap chunks 0, bits 0, false positives 0, false negatives 0.
+2026-12-07 13:22:34 T05b_window: revision 9668b7acd637c69a, 79 comparisons, 0 mismatches, 98 s. Bitmap chunks 67, bits 51074367, false positives 0, false negatives 0.
+2026-12-07 14:04:24 T05b_window: revision 76067142da67bc0b, 91 comparisons, 0 mismatches, 96 s. Bitmap chunks 67, bits 51074367, false positives 0, false negatives 0.
+2026-12-08 00:48:41 T05b_window: revision f9a26ec131d33507, 91 comparisons, 0 mismatches, 90 s. Bitmap chunks 67, bits 51074367, false positives 0, false negatives 0.

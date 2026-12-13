@@ -1,0 +1,20 @@
+small seg_words=24512 threads=1024: 22100 comparisons so far, 0 mismatches
+small seg_words=1001 threads=96: 44200 comparisons so far, 0 mismatches
+small seg_words=8 threads=32: 66300 comparisons so far, 0 mismatches
+small seg_words=1 threads=32: 87448 comparisons so far, 0 mismatches
+full N=10000000000 seg_words=24512 {}: total 455052511, classes wrong: none
+full N=10000000000 seg_words=24512 {'large': 200000}: total 455052511, classes wrong: none
+full N=10000000000 seg_words=24512 {'batch': 7}: total 455052511, classes wrong: none
+full N=10000000000 seg_words=16384 {}: total 455052511, classes wrong: none
+full N=10000000000 seg_words=12256 {'groups': 2}: total 455052511, classes wrong: none
+full N=100000000000 seg_words=24512 {}: total 4118054813, classes wrong: none
+full N=1000000000000 seg_words=24512 {}: total 37607912018, classes wrong: none
+full N=1000000000000 seg_words=12256 {}: total 37607912018, classes wrong: none
+full N=6979348897 seg_words=24512 {}: total 322892833, classes wrong: none
+full N=1285644538 seg_words=24512 {}: total 64544301, classes wrong: none
+full N=3223306269 seg_words=24512 {}: total 154665551, classes wrong: none
+full N=3051147599 seg_words=24512 {}: total 146792293, classes wrong: none
+full N=8371034435 seg_words=16384 {'large': 300000, 'batch': 100}: total 384040714, classes wrong: none
+full N=3984165487 seg_words=16384 {'large': 300000, 'batch': 100}: total 189245670, classes wrong: none
+control: prime 1000003 (class 43) hidden, composite 1000007 (class 47) counted: total unchanged, class differences {43: -1, 47: 1}
+T16_residue_classes: revision f9a26ec131d33507, 87940 comparisons, 0 mismatches, 225 s. Stages: small full control.

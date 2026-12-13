@@ -1,0 +1,8 @@
+C1 wheel: ok - WHEEL, GAPS, WALK_TAB match independent tables; 4x/15 is a bijection on 32768 bits
+C2 reciprocal division: ok - host emulation exhaustive p<=2000, x<65536: 0 wrong; device on 1192760 boundary and random cases: 0 wrong; device over all 2^32 x for 69 divisors: 0 wrong
+C3 pre-sieve patterns: ok - 38094160 pattern bits equal 'not divisible by the group's primes'; period, reciprocal and step per group correct
+C4 starting positions: ok - 135240 (chunk, prime) cases up to 10^15, 128950 started: offset and multiplier residue equal the first multiple >= max(lo, p^2)
+C5 loop bounds: ok - walk bound holds (worst excess over 8w/30: 2); scatter +9 holds; count +34 holds (worst excess 7); 30030 wheel: 5760 residues, largest gap 22; resume needs at most 4 steps, distance at most 18
+C6 work-item dispatch: ok - 72 settings: every medium prime in exactly one item, item type follows the thresholds, lane 0 is the smallest prime, padding only at the end, walk trip counts as specified; largest/smallest of 32 consecutive primes at most 9.588, of 4 at most 1.706
+C7 buckets: ok - 23 batches, 52355709 hits: counts per block and chunk, prefix sums, offsets, bucket contents and the saved next state all equal the exact enumeration
+T08_components: revision f9a26ec131d33507, 10 comparisons, 0 mismatches, 47 s. Sections ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7'].

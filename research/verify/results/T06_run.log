@@ -1,0 +1,16 @@
+seg_words=24512 threads=1024: 614 comparisons so far, 0 mismatches, 46 s
+seg_words=24512 threads=512: 1228 comparisons so far, 0 mismatches, 54 s
+seg_words=24512 threads=128: 1842 comparisons so far, 0 mismatches, 66 s
+seg_words=16384 threads=1024: 2456 comparisons so far, 0 mismatches, 50 s
+seg_words=12256 threads=768: 3070 comparisons so far, 0 mismatches, 52 s
+seg_words=8192 threads=256: 3686 comparisons so far, 0 mismatches, 22 s
+seg_words=6128 threads=512: 4302 comparisons so far, 0 mismatches, 25 s
+seg_words=3072 threads=256: 4918 comparisons so far, 0 mismatches, 21 s
+seg_words=3072 threads=128: 5534 comparisons so far, 0 mismatches, 22 s
+seg_words=1024 threads=64: 6150 comparisons so far, 0 mismatches, 17 s
+seg_words=1001 threads=96: 6766 comparisons so far, 0 mismatches, 18 s
+seg_words=512 threads=32: 7382 comparisons so far, 0 mismatches, 17 s
+seg_words=40 threads=32: 7998 comparisons so far, 0 mismatches, 17 s
+seg_words=8 threads=32: 8614 comparisons so far, 0 mismatches, 18 s
+seg_words=1 threads=32: 9208 comparisons so far, 0 mismatches, 19 s
+T06_config_invariance: revision f9a26ec131d33507, 9208 comparisons, 0 mismatches, 464 s. 15 chunk/thread shapes x 22 settings.
